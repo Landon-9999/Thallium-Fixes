@@ -1,0 +1,45 @@
+// SPDX-License-Identifier: LGPL-3.0-only
+package dev.thalliumfixes.core;
+
+import net.minecraft.launchwrapper.Launch;
+import net.minecraftforge.common.config.Configuration;
+
+import java.io.File;
+
+public final class ClientFixesConfig {
+    private static final Configuration CONFIG = new Configuration(
+            new File(Launch.minecraftHome, "config/thalliumfixes/client.cfg"));
+    public static boolean biomeIdCache;
+    public static boolean cachedNeatLightingState;
+    public static boolean forgeFluidAllocations;
+
+    static {
+        reload();
+    }
+
+    private ClientFixesConfig() {
+    }
+
+    public static void reload() {
+        CONFIG.load();
+        biomeIdCache = CONFIG.get("client", "biomeIdCache", true,
+                "Cache biome ID lookups. Disable if a mod changes biome registrations during play.").getBoolean();
+        cachedNeatLightingState = CONFIG.get("client", "cachedNeatLightingState", true,
+                "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.").getBoolean();
+        forgeFluidAllocations = CONFIG.get("client", "forgeFluidAllocations", true,
+                "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly.").getBoolean();
+        CONFIG.getCategory("client").setRequiresMcRestart(true);
+        if (CONFIG.hasChanged()) CONFIG.save();
+    }
+
+    public static Configuration configuration() {
+        return CONFIG;
+    }
+
+    public static boolean allows(String mixin) {
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.biome.")) return biomeIdCache;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.neat.")) return cachedNeatLightingState;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.fluid.")) return forgeFluidAllocations;
+        throw new IllegalArgumentException("Unknown client mixin " + mixin);
+    }
+}

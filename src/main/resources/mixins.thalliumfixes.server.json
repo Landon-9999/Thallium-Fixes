@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.thalliumfixes.mixin.server.save",
+  "refmap": "thalliumfixes.refmap.json",
+  "plugin": "dev.thalliumfixes.core.ThalliumFixesMixinPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "AnvilChunkLoaderMixin",
+    "ChunkProviderServerAccessor",
+    "MinecraftServerMixin",
+    "WorldServerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

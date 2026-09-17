@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.thalliumfixes.mixin.client",
+  "refmap": "thalliumfixes.refmap.json",
+  "plugin": "dev.thalliumfixes.core.ThalliumFixesMixinPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "biome.BiomeMixin",
+    "biome.MinecraftBiomeCacheMixin",
+    "fluid.BlockFluidBaseMixin",
+    "fluid.ModelFluidWrapperMixin",
+    "fluid.ModelFluidCacheAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

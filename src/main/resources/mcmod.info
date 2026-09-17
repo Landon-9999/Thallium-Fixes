@@ -1,0 +1,13 @@
+[
+  {
+    "modid": "thalliumfixes",
+    "name": "Thallium Fixes",
+    "description": "Open-source performance and bug-fix mod for Forge 1.12.2.",
+    "version": "${version}",
+    "mcversion": "1.12.2",
+    "logoFile": "logo.png",
+    "authorList": [
+      "landon9999"
+    ]
+  }
+]
