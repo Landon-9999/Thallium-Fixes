@@ -9,6 +9,8 @@ Thallium Fixes requires Forge 14.23.5.2847 or newer and [Thallium Relauncher](ht
 2. Place the Thallium Fixes jar into that instance's `mods` folder.
 3. Launch the instance normally with Thallium Relauncher installed.
 
+For help getting set up, join our [Discord server](https://discord.gg/pEXyrPyrYJ).
+
 ## Configuration
 Configuration files are generated in `config/thalliumfixes/`
 
@@ -35,3 +37,15 @@ Redistribution and attribution information is in [NOTICE.md](NOTICE.md).
 
 ## AI Disclosure/Credits
 AI was used in the development process of this mod, however it does not ever replace a human in the loop verifying all changes made. Likewise this does not mean I support all usage of AI or other issues regarding it. Further info on this can be found on the [wiki](https://wiki.landon9999.me) for all my mods.
+
+## Credits
+
+### Alpha QA Testers
+
+- Bouncebot
+- Carrots
+- EliteMeats
+- Hellothere006161
+- Kenshii
+- [Nischi](https://github.com/Nischhelm)
+- WingsofRain
