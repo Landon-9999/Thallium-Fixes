@@ -1,16 +1,28 @@
 ## Redistribution, Attribution, and Forks
 
-Thallium Fixes uses the GNU General Public License version 3. The full GNU license texts are provided in `COPYING` and `COPYING.LESSER`.
+Thallium Fixes is licensed under the GNU General Public License version 3.0 (GPL-3.0). The full GNU license texts are provided in `COPYING` and `COPYING.LESSER`.
+
+Unless otherwise indicated, original code authored specifically for Thallium Fixes is additionally subject to the following terms pursuant to GNU GPLv3 Section 7:
 
 ### Attribution
 
-Redistributions must preserve the applicable copyright, license, and attribution notices for the code they contain.
+Redistributions and modified versions containing original Thallium Fixes code must preserve the applicable Thallium Fixes copyright and attribution notices, including the canonical upstream project reference specified in this `NOTICE.md` file.
 
 ### Modified Versions
 
-Modified versions of Thallium Fixes must be clearly identified as modified and must not imply endorsement by the original author.
+Modified versions must be clearly identified as modified and must not misrepresent their origin or imply that they are official Thallium Fixes releases.
 
-These statements do not impose additional license restrictions.
+### Name and Branding
+
+The Thallium Fixes name, logo, and other project branding are not granted for use in a manner that implies endorsement, sponsorship, or official status of a modified or independently distributed version.
+
+These terms do not prohibit modification, redistribution, or creation of forks otherwise permitted by the GPL-3.0.
+
+### Upstream and Backported Code
+
+Code derived or backported from other open-source projects remains subject to the licenses, copyright notices, and attribution requirements of its respective upstream sources, as identified in source headers and accompanying license and notice files.
+
+The additional terms above apply only to original Thallium Fixes code where its contributors have the authority to impose them. This notice does not relicense upstream or third-party code or impose additional terms on it.
 
 ### CurseForge and Other Distribution Platforms
 
