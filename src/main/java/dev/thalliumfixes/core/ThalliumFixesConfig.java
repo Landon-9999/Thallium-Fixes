@@ -27,7 +27,9 @@ public final class ThalliumFixesConfig {
                 String key = "module." + module;
                 SETTINGS.setProperty(key, loaded.getProperty(key, "true"));
             }
-            try (OutputStream out = Files.newOutputStream(file)) { SETTINGS.store(out, "Thallium Fixes - restart Minecraft after changes"); }
+            if (!Files.exists(file) || !SETTINGS.equals(loaded)) {
+                try (OutputStream out = Files.newOutputStream(file)) { SETTINGS.store(out, "Thallium Fixes - restart Minecraft after changes"); }
+            }
             try (InputStream in = ThalliumFixesConfig.class.getResourceAsStream("/thalliumfixes-mixin-modules.properties")) {
                 if (in == null) throw new IOException("Missing module registry");
                 MIXIN_MODULES.load(in);
@@ -61,6 +63,9 @@ public final class ThalliumFixesConfig {
             case "mixins.thalliumfixes.neat.json":
                 return enabled("compatibility") && Loader.isModLoaded("neat")
                         && ClientFixesConfig.cachedNeatLightingState;
+            case "mixins.thalliumfixes.roost.json":
+                return enabled("compatibility") && Loader.isModLoaded("roost")
+                        && ClientFixesConfig.roostTextureReload;
             case "mixins.thalliumfixes.astralsorcery.json":
                 return enabled("compatibility") && Loader.isModLoaded("astralsorcery");
             case "mixins.thalliumfixes.bloodmagic.json":

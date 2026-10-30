@@ -2,12 +2,18 @@ package dev.thalliumfixes.core.rfb;
 
 import com.gtnewhorizons.retrofuturabootstrap.api.PluginContext;
 import com.gtnewhorizons.retrofuturabootstrap.api.RfbPlugin;
+import com.gtnewhorizons.retrofuturabootstrap.api.RfbClassTransformer;
 import net.minecraft.launchwrapper.Launch;
 
 import java.lang.reflect.Method;
 import java.util.function.Supplier;
 
 public final class ThalliumFixesRfbPlugin implements RfbPlugin {
+    @Override
+    public RfbClassTransformer[] makeTransformers() {
+        return new RfbClassTransformer[] { new PropertyDefaultsTransformer(), new MixinOpcodeFieldsTransformer() };
+    }
+
     @Override
     public void onConstruction(PluginContext context) {
         if (!Boolean.TRUE.equals(Launch.blackboard.get("lwjgl3ify:rfb-booted"))) {
@@ -24,6 +30,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             enqueue(enqueue, enabled, false, "mixins.thalliumfixes.client.json");
             enqueue(enqueue, enabled, false, "mixins.thalliumfixes.server.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.neat.json");
+            enqueue(enqueue, enabled, true, "mixins.thalliumfixes.roost.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.astralsorcery.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.bloodmagic.json");
         } catch (ReflectiveOperationException e) {

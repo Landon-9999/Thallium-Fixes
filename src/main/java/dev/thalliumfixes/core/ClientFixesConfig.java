@@ -12,6 +12,7 @@ public final class ClientFixesConfig {
     public static boolean biomeIdCache;
     public static boolean cachedNeatLightingState;
     public static boolean forgeFluidAllocations;
+    public static boolean roostTextureReload;
 
     static {
         reload();
@@ -28,6 +29,8 @@ public final class ClientFixesConfig {
                 "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.").getBoolean();
         forgeFluidAllocations = CONFIG.get("client", "forgeFluidAllocations", true,
                 "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly.").getBoolean();
+        roostTextureReload = CONFIG.get("client", "roostTextureReload", true,
+                "Avoid Roost's extra resource reload when custom chicken textures are already stitched.").getBoolean();
         CONFIG.getCategory("client").setRequiresMcRestart(true);
         if (CONFIG.hasChanged()) CONFIG.save();
     }
@@ -40,6 +43,7 @@ public final class ClientFixesConfig {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.biome.")) return biomeIdCache;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.neat.")) return cachedNeatLightingState;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.fluid.")) return forgeFluidAllocations;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.roost.")) return roostTextureReload;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);
     }
 }
