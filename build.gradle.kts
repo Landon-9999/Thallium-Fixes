@@ -69,12 +69,15 @@ tasks.processResources {
     inputs.property("version", project.version)
     dependsOn(tasks.compileJava)
     from(refmap)
-    from(listOf("COPYING", "COPYING.LESSER", "NOTICE.md")) { into("META-INF") }
     filesMatching("mcmod.info") { expand("version" to project.version) }
     filesMatching("META-INF/rfb-plugin/thalliumfixes.properties") { expand("version" to project.version) }
 }
 
 tasks.named<ReobfuscatedJar>("reobfJar") { extraSrgFiles.from(mixinSrg) }
+
+tasks.withType<Jar>().configureEach {
+    from(listOf("COPYING", "NOTICE.md")) { into("META-INF") }
+}
 
 tasks.jar {
     manifest.attributes(

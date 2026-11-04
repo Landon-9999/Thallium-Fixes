@@ -1,6 +1,6 @@
 ## Redistribution, Attribution, and Forks
 
-Thallium Fixes is licensed under the GNU General Public License version 3.0 (GPL-3.0). The full GNU license texts are provided in `COPYING` and `COPYING.LESSER`.
+Thallium Fixes is licensed under the GNU General Public License version 3 only (GPL-3.0-only). The full license text is provided in `COPYING`.
 
 Unless otherwise indicated, original code authored specifically for Thallium Fixes is additionally subject to the following terms pursuant to GNU GPLv3 Section 7:
 
@@ -16,7 +16,7 @@ Modified versions must be clearly identified as modified and must not misreprese
 
 The Thallium Fixes name, logo, and other project branding are not granted for use in a manner that implies endorsement, sponsorship, or official status of a modified or independently distributed version.
 
-These terms do not prohibit modification, redistribution, or creation of forks otherwise permitted by the GPL-3.0.
+These terms do not prohibit modification, redistribution, or creation of forks otherwise permitted by GPLv3.
 
 ### Upstream and Backported Code
 

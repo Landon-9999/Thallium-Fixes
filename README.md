@@ -30,8 +30,8 @@ Build with JDK 21:
 The mod targets Java 8 bytecode. The output is `build/libs/ThalliumFixes-0.1.jar`.
 
 ## License
-Thallium Fixes is released under the GNU General Public License version 3. The full GNU license texts
-are in `COPYING` and `COPYING.LESSER`.
+Thallium Fixes is released under the GNU General Public License version 3 only (GPL-3.0-only).
+The full license text is in `COPYING`.
 
 Redistribution and attribution information is in [NOTICE.md](NOTICE.md).
 

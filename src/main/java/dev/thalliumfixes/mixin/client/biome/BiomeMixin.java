@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: LGPL-3.0-only
+// SPDX-License-Identifier: GPL-3.0-only
 package dev.thalliumfixes.mixin.client.biome;
 
 import net.minecraft.world.biome.Biome;
