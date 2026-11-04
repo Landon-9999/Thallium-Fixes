@@ -11,7 +11,9 @@ import java.util.function.Supplier;
 public final class ThalliumFixesRfbPlugin implements RfbPlugin {
     @Override
     public RfbClassTransformer[] makeTransformers() {
-        return new RfbClassTransformer[] { new PropertyDefaultsTransformer(), new MixinOpcodeFieldsTransformer() };
+        return new RfbClassTransformer[] {
+                new PropertyDefaultsTransformer(), new MixinOpcodeFieldsTransformer(), new SmoothFontMatrixTransformer()
+        };
     }
 
     @Override
@@ -19,6 +21,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
         if (!Boolean.TRUE.equals(Launch.blackboard.get("lwjgl3ify:rfb-booted"))) {
             throw new IllegalStateException("Thallium Fixes requires Thallium Relauncher");
         }
+        Launch.classLoader.addClassLoaderExclusion("dev.thalliumfixes.client.smoothfont.SmoothFontMatrixCache");
         Launch.classLoader.addURL(context.pluginMetadataById().get("lwjgl3ify").classpathEntry());
         Launch.classLoader.addURL(context.pluginMetadataById().get("thalliumfixes").classpathEntry());
         try {
@@ -30,6 +33,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             enqueue(enqueue, enabled, false, "mixins.thalliumfixes.client.json");
             enqueue(enqueue, enabled, false, "mixins.thalliumfixes.server.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.neat.json");
+            enqueue(enqueue, enabled, true, "mixins.thalliumfixes.smoothfont.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.roost.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.astralsorcery.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.bloodmagic.json");

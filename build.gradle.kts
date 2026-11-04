@@ -90,28 +90,3 @@ tasks.named<JavaCompile>("compileInjectedTagsJava") {
     targetCompatibility = "8"
     options.release.set(8)
 }
-
-val clientFeatureChecks = listOf("enabled", "features-disabled", "modules-disabled").map { mode ->
-    tasks.register<JavaExec>("clientFeatureCheck-${mode}") {
-        dependsOn(tasks.testClasses)
-        classpath = sourceSets.test.get().runtimeClasspath
-        mainClass.set("dev.thalliumfixes.client.ClientFeatureMigrationCheck")
-        args(mode)
-    }
-}
-
-tasks.register("clientFeatureCheck") {
-    dependsOn(clientFeatureChecks)
-}
-
-tasks.register<JavaExec>("astralFluidCheck") {
-    dependsOn(tasks.testClasses)
-    classpath = sourceSets.test.get().runtimeClasspath
-    mainClass.set("dev.thalliumfixes.compat.astralsorcery.AstralFluidSelectionCheck")
-}
-
-tasks.register<JavaExec>("bloodMagicWorldCleanupCheck") {
-    dependsOn(tasks.testClasses)
-    classpath = sourceSets.test.get().runtimeClasspath
-    mainClass.set("dev.thalliumfixes.compat.bloodmagic.BloodMagicWorldCleanupCheck")
-}

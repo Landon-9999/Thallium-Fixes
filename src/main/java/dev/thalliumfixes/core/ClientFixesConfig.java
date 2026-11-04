@@ -11,6 +11,7 @@ public final class ClientFixesConfig {
             new File(Launch.minecraftHome, "config/thalliumfixes/client.cfg"));
     public static boolean biomeIdCache;
     public static boolean cachedNeatLightingState;
+    public static boolean cachedSmoothFontMatrices;
     public static boolean forgeFluidAllocations;
     public static boolean roostTextureReload;
 
@@ -27,6 +28,8 @@ public final class ClientFixesConfig {
                 "Cache biome ID lookups. Disable if a mod changes biome registrations during play.").getBoolean();
         cachedNeatLightingState = CONFIG.get("client", "cachedNeatLightingState", true,
                 "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.").getBoolean();
+        cachedSmoothFontMatrices = CONFIG.get("client", "cachedSmoothFontMatrices", true,
+                "Cache Smooth Font's model-view and projection matrix queries until OpenGL state changes.").getBoolean();
         forgeFluidAllocations = CONFIG.get("client", "forgeFluidAllocations", true,
                 "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly.").getBoolean();
         roostTextureReload = CONFIG.get("client", "roostTextureReload", true,
@@ -42,6 +45,7 @@ public final class ClientFixesConfig {
     public static boolean allows(String mixin) {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.biome.")) return biomeIdCache;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.neat.")) return cachedNeatLightingState;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.smoothfont.")) return cachedSmoothFontMatrices;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.fluid.")) return forgeFluidAllocations;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.roost.")) return roostTextureReload;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);

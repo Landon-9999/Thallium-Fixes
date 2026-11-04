@@ -63,6 +63,9 @@ public final class ThalliumFixesConfig {
             case "mixins.thalliumfixes.neat.json":
                 return enabled("compatibility") && Loader.isModLoaded("neat")
                         && ClientFixesConfig.cachedNeatLightingState;
+            case "mixins.thalliumfixes.smoothfont.json":
+                return enabled("compatibility") && Loader.isModLoaded("smoothfont")
+                        && ClientFixesConfig.cachedSmoothFontMatrices;
             case "mixins.thalliumfixes.roost.json":
                 return enabled("compatibility") && Loader.isModLoaded("roost")
                         && ClientFixesConfig.roostTextureReload;
