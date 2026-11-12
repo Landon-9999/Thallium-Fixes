@@ -14,6 +14,7 @@ public final class ClientFixesConfig {
     public static boolean cachedNeatLightingState;
     public static boolean cachedSmoothFontMatrices;
     public static boolean forgeFluidAllocations;
+    public static boolean releaseForgeSplashBuffer;
     public static boolean roostTextureReload;
 
     static {
@@ -35,6 +36,8 @@ public final class ClientFixesConfig {
                 "Cache Smooth Font's model-view and projection matrix queries until OpenGL state changes.").getBoolean();
         forgeFluidAllocations = CONFIG.get("client", "forgeFluidAllocations", true,
                 "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly.").getBoolean();
+        releaseForgeSplashBuffer = CONFIG.get("client", "releaseForgeSplashBuffer", true,
+                "Release Forge's loading-screen upload buffer after the splash thread stops.").getBoolean();
         roostTextureReload = CONFIG.get("client", "roostTextureReload", true,
                 "Avoid Roost's extra resource reload when custom chicken textures are already stitched.").getBoolean();
         CONFIG.getCategory("client").setRequiresMcRestart(true);
@@ -52,6 +55,7 @@ public final class ClientFixesConfig {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.smoothfont.")) return cachedSmoothFontMatrices;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.fluid.")) return forgeFluidAllocations;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.roost.")) return roostTextureReload;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.splash.")) return releaseForgeSplashBuffer;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);
     }
 }

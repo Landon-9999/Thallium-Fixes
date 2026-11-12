@@ -10,7 +10,8 @@
     "biome.MinecraftBiomeCacheMixin",
     "fluid.BlockFluidBaseMixin",
     "fluid.ModelFluidWrapperMixin",
-    "fluid.ModelFluidCacheAccessor"
+    "fluid.ModelFluidCacheAccessor",
+    "splash.SplashProgressMixin"
   ],
   "injectors": {
     "defaultRequire": 1
