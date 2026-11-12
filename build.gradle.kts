@@ -40,6 +40,7 @@ dependencies {
     compileOnly("org.spongepowered:mixin:0.8.7") { isTransitive = false }
     compileOnly("io.github.llamalad7:mixinextras-common:0.5.4") { isTransitive = false }
     compileOnly("curse.maven:astral-sorcery-241721:3044416") { isTransitive = false }
+    compileOnly("curse.maven:zen-utils-401178:7220658") { isTransitive = false }
     compileOnly("com.github.bsideup.jabel:jabel-javac-plugin:1.0.1")
     annotationProcessor("com.github.bsideup.jabel:jabel-javac-plugin:1.0.1")
     annotationProcessor("org.ow2.asm:asm-debug-all:5.2")

@@ -13,7 +13,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
     public RfbClassTransformer[] makeTransformers() {
         return new RfbClassTransformer[] {
                 new PropertyDefaultsTransformer(), new MixinOpcodeFieldsTransformer(), new SmoothFontMatrixTransformer(),
-                new ScpEntityTickTransformer()
+                new ScpEntityTickTransformer(), new ZenUtilsMixinTransformer()
         };
     }
 
@@ -41,6 +41,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.astralsorcery.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.bloodmagic.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.distanthorizons.json");
+            enqueue(enqueue, enabled, true, "mixins.thalliumfixes.zenutils.json");
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Thallium Fixes requires Thallium Relauncher's native mixin-loading API", e);
         }

@@ -80,6 +80,8 @@ public final class ThalliumFixesConfig {
                 return enabled("compatibility") && Loader.isModLoaded("bloodmagic");
             case "mixins.thalliumfixes.distanthorizons.json":
                 return enabled("compatibility") && Loader.isModLoaded("distanthorizons");
+            case "mixins.thalliumfixes.zenutils.json":
+                return enabled("compatibility") && Loader.isModLoaded("zenutils");
             default:
                 throw new IllegalArgumentException("Unknown mixin configuration " + config);
         }
