@@ -69,6 +69,9 @@ public final class ThalliumFixesConfig {
             case "mixins.thalliumfixes.roost.json":
                 return enabled("compatibility") && Loader.isModLoaded("roost")
                         && ClientFixesConfig.roostTextureReload;
+            case "mixins.thalliumfixes.biomesoplenty.json":
+                return enabled("compatibility") && Loader.isModLoaded("biomesoplenty")
+                        && ClientFixesConfig.cachedBiomesOPlentyFog;
             case "mixins.thalliumfixes.astralsorcery.json":
                 return enabled("compatibility") && Loader.isModLoaded("astralsorcery");
             case "mixins.thalliumfixes.bloodmagic.json":

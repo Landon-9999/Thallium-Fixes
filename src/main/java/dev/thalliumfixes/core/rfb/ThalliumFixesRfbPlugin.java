@@ -35,6 +35,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.neat.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.smoothfont.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.roost.json");
+            enqueue(enqueue, enabled, true, "mixins.thalliumfixes.biomesoplenty.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.astralsorcery.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.bloodmagic.json");
         } catch (ReflectiveOperationException e) {

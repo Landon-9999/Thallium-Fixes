@@ -10,6 +10,7 @@ public final class ClientFixesConfig {
     private static final Configuration CONFIG = new Configuration(
             new File(Launch.minecraftHome, "config/thalliumfixes/client.cfg"));
     public static boolean biomeIdCache;
+    public static boolean cachedBiomesOPlentyFog;
     public static boolean cachedNeatLightingState;
     public static boolean cachedSmoothFontMatrices;
     public static boolean forgeFluidAllocations;
@@ -26,6 +27,8 @@ public final class ClientFixesConfig {
         CONFIG.load();
         biomeIdCache = CONFIG.get("client", "biomeIdCache", true,
                 "Cache biome ID lookups. Disable if a mod changes biome registrations during play.").getBoolean();
+        cachedBiomesOPlentyFog = CONFIG.get("client", "cachedBiomesOPlentyFog", true,
+                "Reuse Biomes O' Plenty fog calculations until position, world, or render distance changes.").getBoolean();
         cachedNeatLightingState = CONFIG.get("client", "cachedNeatLightingState", true,
                 "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.").getBoolean();
         cachedSmoothFontMatrices = CONFIG.get("client", "cachedSmoothFontMatrices", true,
@@ -44,6 +47,7 @@ public final class ClientFixesConfig {
 
     public static boolean allows(String mixin) {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.biome.")) return biomeIdCache;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.biomesoplenty.")) return cachedBiomesOPlentyFog;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.neat.")) return cachedNeatLightingState;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.smoothfont.")) return cachedSmoothFontMatrices;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.fluid.")) return forgeFluidAllocations;
