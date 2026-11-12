@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.thalliumfixes.mixin.server.collision",
+  "refmap": "thalliumfixes.refmap.json",
+  "plugin": "dev.thalliumfixes.core.ThalliumFixesMixinPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "BlockCollisionBoxMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

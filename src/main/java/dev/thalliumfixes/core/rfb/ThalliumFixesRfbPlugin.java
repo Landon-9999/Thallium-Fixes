@@ -33,6 +33,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             Method enabled = config.getMethod("allowMixinConfig", String.class);
             enqueue(enqueue, enabled, false, "mixins.thalliumfixes.client.json");
             enqueue(enqueue, enabled, false, "mixins.thalliumfixes.server.json");
+            enqueue(enqueue, enabled, false, "mixins.thalliumfixes.collision.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.neat.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.smoothfont.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.roost.json");

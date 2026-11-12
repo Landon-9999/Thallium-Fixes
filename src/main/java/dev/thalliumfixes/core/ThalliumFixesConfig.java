@@ -60,6 +60,8 @@ public final class ThalliumFixesConfig {
                 return enabled("memory");
             case "mixins.thalliumfixes.server.json":
                 return enabled("server") && ServerFixesConfig.queueChunkSaving;
+            case "mixins.thalliumfixes.collision.json":
+                return enabled("server") && ServerFixesConfig.fastCollisionQueries;
             case "mixins.thalliumfixes.neat.json":
                 return enabled("compatibility") && Loader.isModLoaded("neat")
                         && ClientFixesConfig.cachedNeatLightingState;
@@ -88,6 +90,9 @@ public final class ThalliumFixesConfig {
         if (module == null) throw new IllegalStateException("Mixin has no module assignment: " + mixin);
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.")) {
             return enabled(module) && ClientFixesConfig.allows(mixin);
+        }
+        if (mixin.startsWith("dev.thalliumfixes.mixin.server.collision.")) {
+            return enabled(module) && ServerFixesConfig.fastCollisionQueries;
         }
         return enabled(module) && (!mixin.startsWith("dev.thalliumfixes.mixin.server.save.")
                 || ServerFixesConfig.queueChunkSaving);

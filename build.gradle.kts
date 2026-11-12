@@ -46,6 +46,7 @@ dependencies {
     annotationProcessor("com.google.guava:guava:24.1.1-jre")
     annotationProcessor("com.google.code.gson:gson:2.8.6")
     annotationProcessor("org.spongepowered:mixin:0.8.7:processor") { isTransitive = false }
+    annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4") { isTransitive = false }
 }
 
 val mixinDir = layout.buildDirectory.dir("tmp/mixins").get().asFile
