@@ -76,6 +76,8 @@ public final class ThalliumFixesConfig {
                 return enabled("compatibility") && Loader.isModLoaded("astralsorcery");
             case "mixins.thalliumfixes.bloodmagic.json":
                 return enabled("compatibility") && Loader.isModLoaded("bloodmagic");
+            case "mixins.thalliumfixes.distanthorizons.json":
+                return enabled("compatibility") && Loader.isModLoaded("distanthorizons");
             default:
                 throw new IllegalArgumentException("Unknown mixin configuration " + config);
         }

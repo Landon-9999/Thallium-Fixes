@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.thalliumfixes.mixin.compat.distanthorizons",
+  "refmap": "thalliumfixes.refmap.json",
+  "plugin": "dev.thalliumfixes.core.ThalliumFixesMixinPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "mixins": [
+    "DhInternalServerGeneratorMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
