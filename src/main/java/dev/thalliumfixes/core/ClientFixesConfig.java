@@ -16,6 +16,7 @@ public final class ClientFixesConfig {
     public static boolean forgeFluidAllocations;
     public static boolean releaseForgeSplashBuffer;
     public static boolean roostTextureReload;
+    public static boolean lazyEnderIoJeiRecipes;
 
     static {
         reload();
@@ -40,6 +41,8 @@ public final class ClientFixesConfig {
                 "Release Forge's loading-screen upload buffer after the splash thread stops.").getBoolean();
         roostTextureReload = CONFIG.get("client", "roostTextureReload", true,
                 "Avoid Roost's extra resource reload when custom chicken textures are already stitched.").getBoolean();
+        lazyEnderIoJeiRecipes = CONFIG.get("client", "lazyEnderIoJeiRecipes", true,
+                "Retain compact Ender IO tank recipe data and create display stacks on demand.").getBoolean();
         CONFIG.getCategory("client").setRequiresMcRestart(true);
         if (CONFIG.hasChanged()) CONFIG.save();
     }
@@ -56,6 +59,7 @@ public final class ClientFixesConfig {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.fluid.")) return forgeFluidAllocations;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.roost.")) return roostTextureReload;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.splash.")) return releaseForgeSplashBuffer;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.enderio.")) return lazyEnderIoJeiRecipes;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);
     }
 }

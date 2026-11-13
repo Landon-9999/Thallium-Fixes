@@ -42,6 +42,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.bloodmagic.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.distanthorizons.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.zenutils.json");
+            enqueue(enqueue, enabled, true, "mixins.thalliumfixes.jei-enderio.json");
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Thallium Fixes requires Thallium Relauncher's native mixin-loading API", e);
         }

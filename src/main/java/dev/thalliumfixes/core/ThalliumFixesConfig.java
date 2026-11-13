@@ -82,6 +82,9 @@ public final class ThalliumFixesConfig {
                 return enabled("compatibility") && Loader.isModLoaded("distanthorizons");
             case "mixins.thalliumfixes.zenutils.json":
                 return enabled("compatibility") && Loader.isModLoaded("zenutils");
+            case "mixins.thalliumfixes.jei-enderio.json":
+                return enabled("memory") && Loader.isModLoaded("jei") && Loader.isModLoaded("enderio")
+                        && ClientFixesConfig.lazyEnderIoJeiRecipes;
             default:
                 throw new IllegalArgumentException("Unknown mixin configuration " + config);
         }
