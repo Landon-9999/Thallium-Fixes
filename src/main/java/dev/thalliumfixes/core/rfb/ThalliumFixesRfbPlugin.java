@@ -13,6 +13,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
     public RfbClassTransformer[] makeTransformers() {
         return new RfbClassTransformer[] {
                 new PropertyDefaultsTransformer(), new MixinOpcodeFieldsTransformer(), new SmoothFontMatrixTransformer(),
+                new ForgeListenerListTransformer(),
                 new ScpEntityTickTransformer(), new ZenUtilsMixinTransformer()
         };
     }
