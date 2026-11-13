@@ -17,6 +17,7 @@ public final class ClientFixesConfig {
     public static boolean releaseForgeSplashBuffer;
     public static boolean roostTextureReload;
     public static boolean lazyEnderIoJeiRecipes;
+    public static boolean lazyThermalJeiRecipes;
 
     static {
         reload();
@@ -43,6 +44,8 @@ public final class ClientFixesConfig {
                 "Avoid Roost's extra resource reload when custom chicken textures are already stitched.").getBoolean();
         lazyEnderIoJeiRecipes = CONFIG.get("client", "lazyEnderIoJeiRecipes", true,
                 "Retain compact Ender IO tank recipe data and create display stacks on demand.").getBoolean();
+        lazyThermalJeiRecipes = CONFIG.get("client", "lazyThermalJeiRecipes", true,
+                "Retain compact Thermal Expansion transposer alternatives and create display stacks on demand.").getBoolean();
         CONFIG.getCategory("client").setRequiresMcRestart(true);
         if (CONFIG.hasChanged()) CONFIG.save();
     }
@@ -60,6 +63,7 @@ public final class ClientFixesConfig {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.roost.")) return roostTextureReload;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.splash.")) return releaseForgeSplashBuffer;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.enderio.")) return lazyEnderIoJeiRecipes;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.thermal.")) return lazyThermalJeiRecipes;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);
     }
 }

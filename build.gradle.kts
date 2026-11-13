@@ -42,6 +42,7 @@ dependencies {
     compileOnly("curse.maven:astral-sorcery-241721:3044416") { isTransitive = false }
     compileOnly("curse.maven:zen-utils-401178:7220658") { isTransitive = false }
     compileOnly(rfg.deobf("curse.maven:jei-238222:9407746"))
+    compileOnly(rfg.deobf("curse.maven:thermal-expansion-69163:2926431"))
     compileOnly("com.github.bsideup.jabel:jabel-javac-plugin:1.0.1")
     annotationProcessor("com.github.bsideup.jabel:jabel-javac-plugin:1.0.1")
     annotationProcessor("org.ow2.asm:asm-debug-all:5.2")

@@ -85,6 +85,9 @@ public final class ThalliumFixesConfig {
             case "mixins.thalliumfixes.jei-enderio.json":
                 return enabled("memory") && Loader.isModLoaded("jei") && Loader.isModLoaded("enderio")
                         && ClientFixesConfig.lazyEnderIoJeiRecipes;
+            case "mixins.thalliumfixes.jei-thermal.json":
+                return enabled("memory") && Loader.isModLoaded("jei") && Loader.isModLoaded("thermalexpansion")
+                        && ClientFixesConfig.lazyThermalJeiRecipes;
             default:
                 throw new IllegalArgumentException("Unknown mixin configuration " + config);
         }
