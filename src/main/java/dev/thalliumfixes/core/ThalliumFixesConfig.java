@@ -88,6 +88,9 @@ public final class ThalliumFixesConfig {
             case "mixins.thalliumfixes.jei-thermal.json":
                 return enabled("memory") && Loader.isModLoaded("jei") && Loader.isModLoaded("thermalexpansion")
                         && ClientFixesConfig.lazyThermalJeiRecipes;
+            case "mixins.thalliumfixes.jei-forestry.json":
+                return enabled("memory") && Loader.isModLoaded("jei") && Loader.isModLoaded("forestry")
+                        && ClientFixesConfig.lazyForestryJeiRecipes;
             default:
                 throw new IllegalArgumentException("Unknown mixin configuration " + config);
         }

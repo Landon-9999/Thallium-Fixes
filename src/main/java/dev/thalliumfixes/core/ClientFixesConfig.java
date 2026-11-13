@@ -18,6 +18,7 @@ public final class ClientFixesConfig {
     public static boolean roostTextureReload;
     public static boolean lazyEnderIoJeiRecipes;
     public static boolean lazyThermalJeiRecipes;
+    public static boolean lazyForestryJeiRecipes;
 
     static {
         reload();
@@ -46,6 +47,8 @@ public final class ClientFixesConfig {
                 "Retain compact Ender IO tank recipe data and create display stacks on demand.").getBoolean();
         lazyThermalJeiRecipes = CONFIG.get("client", "lazyThermalJeiRecipes", true,
                 "Retain compact Thermal Expansion transposer alternatives and create display stacks on demand.").getBoolean();
+        lazyForestryJeiRecipes = CONFIG.get("client", "lazyForestryJeiRecipes", true,
+                "Retain compact Forestry bottler recipe data and create display stacks on demand.").getBoolean();
         CONFIG.getCategory("client").setRequiresMcRestart(true);
         if (CONFIG.hasChanged()) CONFIG.save();
     }
@@ -64,6 +67,7 @@ public final class ClientFixesConfig {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.splash.")) return releaseForgeSplashBuffer;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.enderio.")) return lazyEnderIoJeiRecipes;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.thermal.")) return lazyThermalJeiRecipes;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.forestry.")) return lazyForestryJeiRecipes;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);
     }
 }
