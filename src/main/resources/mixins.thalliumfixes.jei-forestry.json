@@ -1,9 +1,9 @@
 {
   "required": false,
   "minVersion": "0.8",
-  "package": "dev.thalliumfixes.mixin.client.jei.forestry",
+  "package": "me.landon9999.thalliumfixes.mixin.client.jei.forestry",
   "refmap": "thalliumfixes.refmap.json",
-  "plugin": "dev.thalliumfixes.core.ThalliumFixesMixinPlugin",
+  "plugin": "me.landon9999.thalliumfixes.core.ThalliumFixesMixinPlugin",
   "compatibilityLevel": "JAVA_8",
   "client": [
     "BottlerRecipeMakerMixin"

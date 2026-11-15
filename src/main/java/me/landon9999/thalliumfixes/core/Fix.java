@@ -1,0 +1,92 @@
+package me.landon9999.thalliumfixes.core;
+
+import net.minecraftforge.fml.common.Loader;
+
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
+public enum Fix {
+    BIOME_ID_CACHE("memory", "client", false, "client.biome", "biomeIdCache",
+            "Cache biome ID lookups. Disable if a mod changes biome registrations during play."),
+    FORGE_FLUID_ALLOCATIONS("memory", "client", false, "client.fluid", "forgeFluidAllocations",
+            "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly."),
+    RELEASE_FORGE_SPLASH_BUFFER("memory", "client", false, "client.splash", "releaseForgeSplashBuffer",
+            "Release Forge's loading-screen upload buffer after the splash thread stops."),
+    QUEUE_CHUNK_SAVING("server", "server", false, "server.save", "queueChunkSaving",
+            "Queue chunk writes and spread automatic world saves across ticks. Requires a restart."),
+    FAST_COLLISION_QUERIES("server", "collision", false, "server.collision", "fastCollisionQueries",
+            "Avoid translated collision-box allocations for rejected block shapes. Requires a restart."),
+    CACHED_NEAT_LIGHTING_STATE("compatibility", "neat", true, "client.neat", "cachedNeatLightingState",
+            "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.", "neat"),
+    CACHED_SMOOTH_FONT_MATRICES("compatibility", "smoothfont", true, "client.smoothfont", "cachedSmoothFontMatrices",
+            "Cache Smooth Font's model-view and projection matrix queries until OpenGL state changes.", "smoothfont"),
+    ROOST_TEXTURE_RELOAD("compatibility", "roost", true, "client.roost", "roostTextureReload",
+            "Avoid Roost's extra resource reload when custom chicken textures are already stitched.", "roost"),
+    CACHED_BIOMES_O_PLENTY_FOG("compatibility", "biomesoplenty", true, "client.biomesoplenty", "cachedBiomesOPlentyFog",
+            "Reuse Biomes O' Plenty fog calculations until position, world, or render distance changes.", "biomesoplenty"),
+    ASTRAL_SORCERY("astralsorcery"),
+    BLOOD_MAGIC("bloodmagic"),
+    DISTANT_HORIZONS("distanthorizons"),
+    ZEN_UTILS("zenutils"),
+    LAZY_ENDER_IO_JEI_RECIPES("memory", "jei-enderio", true, "client.jei.enderio", "lazyEnderIoJeiRecipes",
+            "Retain compact Ender IO tank recipe data and create display stacks on demand.", "jei", "enderio"),
+    LAZY_THERMAL_JEI_RECIPES("memory", "jei-thermal", true, "client.jei.thermal", "lazyThermalJeiRecipes",
+            "Retain compact Thermal Expansion transposer alternatives and create display stacks on demand.", "jei", "thermalexpansion"),
+    LAZY_FORESTRY_JEI_RECIPES("memory", "jei-forestry", true, "client.jei.forestry", "lazyForestryJeiRecipes",
+            "Retain compact Forestry bottler recipe data and create display stacks on demand.", "jei", "forestry"),
+    INDEXED_JEI_TRANSFER_GROUPS("compatibility", "jei-transfer", true, "client.jei.transfer", "indexedJeiTransferGroups",
+            "Index JEI recipe-transfer alternatives by item and subtype instead of comparing every candidate group.", "jei"),
+    SCP_ENTITY_TICK_FAST_PATH("scpEntityTickFastPath",
+            "Reuse capability lookups within SCP Lockdown living-entity updates. Requires a restart.");
+
+    enum Scope { CLIENT, SERVER, NONE }
+
+    static final List<Fix> ALL = Collections.unmodifiableList(Arrays.asList(values()));
+
+    final String module;
+    final String config;
+    final boolean late;
+    final String mixinPrefix;
+    final Scope scope;
+    final String key;
+    final String description;
+    private final String[] requiredMods;
+    boolean value;
+
+    Fix(String module, String config, boolean late, String mixinPackage, String key, String description,
+        String... requiredMods) {
+        this(module, config, late, mixinPackage,
+                mixinPackage.startsWith("client.") ? Scope.CLIENT : Scope.SERVER, key, description, requiredMods);
+    }
+
+    Fix(String mod) {
+        this("compatibility", mod, true, "compat." + mod, Scope.NONE, null, null, mod);
+    }
+
+    Fix(String key, String description) {
+        this("server", null, false, null, Scope.SERVER, key, description);
+    }
+
+    Fix(String module, String config, boolean late, String mixinPackage, Scope scope, String key, String description,
+        String... requiredMods) {
+        this.module = module;
+        this.config = config == null ? null : "mixins.thalliumfixes." + config + ".json";
+        this.late = late;
+        this.mixinPrefix = mixinPackage == null ? null : "me.landon9999.thalliumfixes.mixin." + mixinPackage + ".";
+        this.scope = scope;
+        this.key = key;
+        this.description = description;
+        this.requiredMods = requiredMods;
+    }
+
+    public boolean enabled() {
+        if (scope == Scope.NONE) return true;
+        return scope == Scope.CLIENT ? ClientFixesConfig.enabled(this) : ServerFixesConfig.enabled(this);
+    }
+
+    boolean modsLoaded() {
+        for (String mod : requiredMods) if (!Loader.isModLoaded(mod)) return false;
+        return true;
+    }
+}

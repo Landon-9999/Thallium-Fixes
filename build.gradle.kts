@@ -5,8 +5,8 @@ plugins {
     id("com.gtnewhorizons.retrofuturagradle") version "1.4.1"
 }
 
-group = "dev.thalliumfixes"
-version = "0.2"
+group = "me.landon9999.thalliumfixes"
+version = "0.3"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
@@ -22,7 +22,7 @@ tasks.deobfuscateMergedJarToSrg {
     accessTransformerFiles.from("src/main/resources/META-INF/thalliumfixes_at.cfg")
 }
 
-tasks.injectTags { outputClassName.set("dev.thalliumfixes.Tags") }
+tasks.injectTags { outputClassName.set("me.landon9999.thalliumfixes.Tags") }
 
 repositories {
     mavenCentral()
