@@ -91,6 +91,9 @@ public final class ThalliumFixesConfig {
             case "mixins.thalliumfixes.jei-forestry.json":
                 return enabled("memory") && Loader.isModLoaded("jei") && Loader.isModLoaded("forestry")
                         && ClientFixesConfig.lazyForestryJeiRecipes;
+            case "mixins.thalliumfixes.jei-transfer.json":
+                return enabled("compatibility") && Loader.isModLoaded("jei")
+                        && ClientFixesConfig.indexedJeiTransferGroups;
             default:
                 throw new IllegalArgumentException("Unknown mixin configuration " + config);
         }

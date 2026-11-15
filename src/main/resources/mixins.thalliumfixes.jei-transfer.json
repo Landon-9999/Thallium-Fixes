@@ -1,0 +1,14 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "dev.thalliumfixes.mixin.client.jei.transfer",
+  "refmap": "thalliumfixes.refmap.json",
+  "plugin": "dev.thalliumfixes.core.ThalliumFixesMixinPlugin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "StackHelperMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

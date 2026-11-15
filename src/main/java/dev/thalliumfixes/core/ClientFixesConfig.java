@@ -19,6 +19,7 @@ public final class ClientFixesConfig {
     public static boolean lazyEnderIoJeiRecipes;
     public static boolean lazyThermalJeiRecipes;
     public static boolean lazyForestryJeiRecipes;
+    public static boolean indexedJeiTransferGroups;
 
     static {
         reload();
@@ -49,6 +50,8 @@ public final class ClientFixesConfig {
                 "Retain compact Thermal Expansion transposer alternatives and create display stacks on demand.").getBoolean();
         lazyForestryJeiRecipes = CONFIG.get("client", "lazyForestryJeiRecipes", true,
                 "Retain compact Forestry bottler recipe data and create display stacks on demand.").getBoolean();
+        indexedJeiTransferGroups = CONFIG.get("client", "indexedJeiTransferGroups", true,
+                "Index JEI recipe-transfer alternatives by item and subtype instead of comparing every candidate group.").getBoolean();
         CONFIG.getCategory("client").setRequiresMcRestart(true);
         if (CONFIG.hasChanged()) CONFIG.save();
     }
@@ -68,6 +71,7 @@ public final class ClientFixesConfig {
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.enderio.")) return lazyEnderIoJeiRecipes;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.thermal.")) return lazyThermalJeiRecipes;
         if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.forestry.")) return lazyForestryJeiRecipes;
+        if (mixin.startsWith("dev.thalliumfixes.mixin.client.jei.transfer.")) return indexedJeiTransferGroups;
         throw new IllegalArgumentException("Unknown client mixin " + mixin);
     }
 }

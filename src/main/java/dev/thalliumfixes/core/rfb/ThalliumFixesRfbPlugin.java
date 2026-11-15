@@ -47,6 +47,7 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.jei-enderio.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.jei-thermal.json");
             enqueue(enqueue, enabled, true, "mixins.thalliumfixes.jei-forestry.json");
+            enqueue(enqueue, enabled, true, "mixins.thalliumfixes.jei-transfer.json");
         } catch (ReflectiveOperationException e) {
             throw new IllegalStateException("Thallium Fixes requires Thallium Relauncher's native mixin-loading API", e);
         }
