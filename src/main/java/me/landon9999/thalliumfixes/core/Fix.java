@@ -19,6 +19,8 @@ public enum Fix {
             "Avoid translated collision-box allocations for rejected block shapes. Requires a restart."),
     CACHED_NEAT_LIGHTING_STATE("compatibility", "neat", true, "client.neat", "cachedNeatLightingState",
             "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.", "neat"),
+    INDEXED_GNOSSIC_VIGNETTE("compatibility", "totf", true, "client.totf", "indexedGnossicVignette",
+            "Check only attacking Gnossics for the Traces of the Fallen drain vignette. Requires a restart.", "totf"),
     CACHED_SMOOTH_FONT_MATRICES("compatibility", "smoothfont", true, "client.smoothfont", "cachedSmoothFontMatrices",
             "Cache Smooth Font's model-view and projection matrix queries until OpenGL state changes.", "smoothfont"),
     ROOST_TEXTURE_RELOAD("compatibility", "roost", true, "client.roost", "roostTextureReload",
