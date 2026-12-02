@@ -6,6 +6,8 @@
   "plugin": "me.landon9999.thalliumfixes.core.ThalliumFixesMixinPlugin",
   "compatibilityLevel": "JAVA_8",
   "client": [
+    "CandidateGroupAccessor",
+    "RequiredIngredientAccessor",
     "StackHelperMixin"
   ],
   "injectors": {

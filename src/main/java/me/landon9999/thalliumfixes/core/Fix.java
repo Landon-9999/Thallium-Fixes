@@ -38,7 +38,7 @@ public enum Fix {
     LAZY_FORESTRY_JEI_RECIPES("memory", "jei-forestry", true, "client.jei.forestry", "lazyForestryJeiRecipes",
             "Retain compact Forestry bottler recipe data and create display stacks on demand.", "jei", "forestry"),
     INDEXED_JEI_TRANSFER_GROUPS("compatibility", "jei-transfer", true, "client.jei.transfer", "indexedJeiTransferGroups",
-            "Index JEI recipe-transfer alternatives by item and subtype instead of comparing every candidate group.", "jei"),
+            "Index JEI transfer alternatives and skip assignments that cannot fill more recipe slots.", "jei"),
     SCP_ENTITY_TICK_FAST_PATH("scpEntityTickFastPath",
             "Reuse capability lookups within SCP Lockdown living-entity updates. Requires a restart.");
 
