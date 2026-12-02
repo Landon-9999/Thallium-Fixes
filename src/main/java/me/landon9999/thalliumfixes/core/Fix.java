@@ -17,6 +17,8 @@ public enum Fix {
             "Queue chunk writes and spread automatic world saves across ticks. Requires a restart."),
     FAST_COLLISION_QUERIES("server", "collision", false, "server.collision", "fastCollisionQueries",
             "Avoid translated collision-box allocations for rejected block shapes. Requires a restart."),
+    FAST_ADVANCEMENT_NBT_PREDICATES("server", "advancement", false, "server.advancement", "fastAdvancementNbtPredicates",
+            "Check selected-item advancement predicates without serializing the entire player. Requires a restart."),
     CACHED_NEAT_LIGHTING_STATE("compatibility", "neat", true, "client.neat", "cachedNeatLightingState",
             "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.", "neat"),
     INDEXED_GNOSSIC_VIGNETTE("compatibility", "totf", true, "client.totf", "indexedGnossicVignette",
