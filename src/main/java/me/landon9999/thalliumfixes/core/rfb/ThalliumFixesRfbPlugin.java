@@ -6,6 +6,7 @@ import com.gtnewhorizons.retrofuturabootstrap.api.RfbClassTransformer;
 import net.minecraft.launchwrapper.Launch;
 
 import java.lang.reflect.Method;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public final class ThalliumFixesRfbPlugin implements RfbPlugin {
@@ -34,6 +35,12 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
             Class<?> registry = Class.forName(
                     "me.eigenraven.lwjgl3ify.compat.mixinloader.MixinRegistry", true, Launch.classLoader);
             Method enqueue = registry.getMethod("enqueueMixin", boolean.class, String.class, Supplier.class);
+            Class<?> mixinHost = Class.forName("org.spongepowered.asm.mixin.Mixins", false, Launch.classLoader);
+            Class<?> filterRegistry = Class.forName(registry.getName(), true, mixinHost.getClassLoader());
+            Method registerFilter = filterRegistry.getMethod("registerMixinFilter", Predicate.class);
+            Class<?> ownership = Class.forName(
+                    "me.landon9999.thalliumfixes.core.UniversalTweaksMixinPolicy", true, Launch.classLoader);
+            registerFilter.invoke(null, ownership.getConstructor().newInstance());
             Class<?> config = Class.forName("me.landon9999.thalliumfixes.core.ThalliumFixesConfig", false, Launch.classLoader);
             config.getMethod("enqueueMixins", Method.class).invoke(null, enqueue);
         } catch (ReflectiveOperationException e) {
