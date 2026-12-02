@@ -41,6 +41,8 @@ public enum Fix {
             "Index JEI transfer alternatives and skip assignments that cannot fill more recipe slots.", "jei"),
     JEI_TRANSFER_ON_RELEASE("compatibility", "jei-transfer-click", true, "client.jei.transferclick", "jeiTransferOnRelease",
             "Activate the JEI transfer button on release so its click does not reach the inventory underneath.", "jei"),
+    JEI_MOUSE_TRANSFER_GUARD("compatibility", "jei-transfer-guard", true, "client.jei.transferguard", "jeiMouseTransferGuard",
+            "Pause Mouse Tweaks in the recipe container until the server synchronizes a JEI transfer.", "jei", "mousetweaks"),
     SCP_ENTITY_TICK_FAST_PATH("scpEntityTickFastPath",
             "Reuse capability lookups within SCP Lockdown living-entity updates. Requires a restart.");
 
