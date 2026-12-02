@@ -39,6 +39,8 @@ public enum Fix {
             "Retain compact Forestry bottler recipe data and create display stacks on demand.", "jei", "forestry"),
     INDEXED_JEI_TRANSFER_GROUPS("compatibility", "jei-transfer", true, "client.jei.transfer", "indexedJeiTransferGroups",
             "Index JEI transfer alternatives and skip assignments that cannot fill more recipe slots.", "jei"),
+    JEI_TRANSFER_ON_RELEASE("compatibility", "jei-transfer-click", true, "client.jei.transferclick", "jeiTransferOnRelease",
+            "Activate the JEI transfer button on release so its click does not reach the inventory underneath.", "jei"),
     SCP_ENTITY_TICK_FAST_PATH("scpEntityTickFastPath",
             "Reuse capability lookups within SCP Lockdown living-entity updates. Requires a restart.");
 
