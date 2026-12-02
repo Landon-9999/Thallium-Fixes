@@ -36,6 +36,8 @@ public enum Fix {
     DYNAMIC_SURROUNDINGS_FOG_BLEND_RADIUS("compatibility", "dynamicsurroundings", true, "client.dynamicsurroundings",
             "dynamicSurroundingsFogBlendRadiusFix",
             "Refresh Dynamic Surroundings fog colors when the effective biome blend radius changes. Requires a restart.", "dsurround"),
+    SKIP_COLLAPSED_REANIMATE_BONES("compatibility", null, false, null, Scope.CLIENT, "skipCollapsedReanimateBones",
+            "Skip fully zero-scaled ReAnimate bone subtrees, including glow layers. Requires a restart."),
     ASTRAL_SORCERY("astralsorcery"),
     BLOOD_MAGIC("bloodmagic"),
     DISTANT_HORIZONS("distanthorizons"),
