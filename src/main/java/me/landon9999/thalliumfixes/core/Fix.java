@@ -43,6 +43,8 @@ public enum Fix {
             "Activate the JEI transfer button on release so its click does not reach the inventory underneath.", "jei"),
     JEI_MOUSE_TRANSFER_GUARD("compatibility", "jei-transfer-guard", true, "client.jei.transferguard", "jeiMouseTransferGuard",
             "Pause Mouse Tweaks in the recipe container until the server synchronizes a JEI transfer.", "jei", "mousetweaks"),
+    AE2_JEI_TRANSFER_BUTTON("compatibility", null, false, null, Scope.CLIENT, "ae2JeiTransferButton",
+            "Prevent AE2 terminals from crashing when JEI shows missing recipe ingredients. Requires a restart."),
     SCP_ENTITY_TICK_FAST_PATH("scpEntityTickFastPath",
             "Reuse capability lookups within SCP Lockdown living-entity updates. Requires a restart.");
 
