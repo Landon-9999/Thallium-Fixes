@@ -21,6 +21,7 @@ import java.util.List;
 public final class IncrementalAutosaveManager {
     private static final Logger LOGGER = LogManager.getLogger("Thallium Fixes");
     private final Deque<WorldBatch> batches = new ArrayDeque<>();
+    private final AsyncSavedDataWriter savedDataWriter = new AsyncSavedDataWriter();
 
     public void begin(MinecraftServer server) {
         if (!this.batches.isEmpty()) {
@@ -40,6 +41,7 @@ public final class IncrementalAutosaveManager {
     }
 
     public void tick(MinecraftServer server, int chunkBudget) {
+        this.savedDataWriter.processFailures();
         if (chunkBudget <= 0 || this.batches.isEmpty()) {
             return;
         }
@@ -51,7 +53,7 @@ public final class IncrementalAutosaveManager {
 
             while (chunksSaved < chunkBudget && !this.batches.isEmpty()) {
                 WorldBatch batch = this.batches.peekFirst();
-                chunksSaved += batch.process(chunkBudget - chunksSaved);
+                chunksSaved += batch.process(chunkBudget - chunksSaved, this.savedDataWriter);
 
                 if (batch.isComplete()) {
                     this.batches.removeFirst();
@@ -66,6 +68,12 @@ public final class IncrementalAutosaveManager {
 
     public void clear() {
         this.batches.clear();
+        this.savedDataWriter.flush();
+    }
+
+    public void close() {
+        this.batches.clear();
+        this.savedDataWriter.close();
     }
 
     private static final class WorldBatch {
@@ -82,7 +90,7 @@ public final class IncrementalAutosaveManager {
             this.chunks = new ArrayList<>(provider.getLoadedChunks());
         }
 
-        private int process(int chunkBudget) {
+        private int process(int chunkBudget, AsyncSavedDataWriter savedDataWriter) {
             if (!this.started) {
                 this.started = true;
 
@@ -91,12 +99,16 @@ public final class IncrementalAutosaveManager {
                     return 0;
                 }
 
+                AsyncSavedDataWriter previousWriter = AsyncSavedDataWriter.current();
+                AsyncSavedDataWriter.setCurrent(savedDataWriter);
                 try {
                     ((WorldServerAccessor) this.world).thalliumFixes$saveLevel();
                 } catch (MinecraftException e) {
                     LOGGER.warn(e.getMessage());
                     this.complete = true;
                     return 0;
+                } finally {
+                    AsyncSavedDataWriter.setCurrent(previousWriter);
                 }
             }
 

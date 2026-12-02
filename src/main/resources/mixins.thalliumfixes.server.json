@@ -8,6 +8,7 @@
   "mixins": [
     "AnvilChunkLoaderMixin",
     "ChunkProviderServerAccessor",
+    "MapStorageMixin",
     "MinecraftServerMixin",
     "WorldServerAccessor"
   ],

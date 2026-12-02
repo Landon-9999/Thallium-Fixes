@@ -49,4 +49,9 @@ public abstract class MinecraftServerMixin {
     private void thalliumFixes$clearIncrementalAutosave(boolean silent, CallbackInfo ci) {
         this.thalliumFixes$autosaveManager.clear();
     }
+
+    @Inject(method = "stopServer", at = @At("HEAD"))
+    private void thalliumFixes$closeSavedDataWriter(CallbackInfo ci) {
+        this.thalliumFixes$autosaveManager.close();
+    }
 }
