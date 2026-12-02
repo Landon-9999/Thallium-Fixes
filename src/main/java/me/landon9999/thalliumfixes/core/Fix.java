@@ -27,6 +27,8 @@ public enum Fix {
             "Check only attacking Gnossics for the Traces of the Fallen drain vignette. Requires a restart.", "totf"),
     CACHED_SMOOTH_FONT_MATRICES("compatibility", "smoothfont", true, "client.smoothfont", "cachedSmoothFontMatrices",
             "Cache Smooth Font's model-view and projection matrix queries until OpenGL state changes.", "smoothfont"),
+    FAST_BETTER_HUD_BLEND_STATE("compatibility", "betterhud", true, "client.betterhud", "fastBetterHudBlendState",
+            "Force Better HUD blend-state refresh without OpenGL queries or blend-factor scans. Requires a restart.", "betterhud"),
     ROOST_TEXTURE_RELOAD("compatibility", "roost", true, "client.roost", "roostTextureReload",
             "Avoid Roost's extra resource reload when custom chicken textures are already stitched.", "roost"),
     CACHED_BIOMES_O_PLENTY_FOG("compatibility", "biomesoplenty", true, "client.biomesoplenty", "cachedBiomesOPlentyFog",
