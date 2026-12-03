@@ -19,7 +19,8 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
                 new JeiTransferButtonTransformer(),
                 new ScpEntityTickTransformer(), new ZenUtilsMixinTransformer(),
                 new ImpossibleLibraryClassDefinitionTransformer(), new ToolFactoryLookupTransformer(),
-                new LibrarianLibGsonTransformer(), new ReAnimateCollapsedBoneTransformer()
+                new LibrarianLibGsonTransformer(), new ReAnimateCollapsedBoneTransformer(),
+                new BundleMouseTweaksTransformer()
         };
     }
 
