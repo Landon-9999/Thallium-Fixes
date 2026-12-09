@@ -61,6 +61,8 @@ public enum Fix {
             "Prevent AE2 terminals from crashing when JEI shows missing recipe ingredients. Requires a restart."),
     AE2_JEI_INGREDIENT_TOOLTIP("compatibility", null, false, null, Scope.CLIENT, "ae2JeiIngredientTooltip",
             "Prevent repeated missing and craftable tooltip lines in AE2 terminal recipe views. Requires a restart."),
+    FAST_PROJECTEX_TABLET_TRANSFERS("server", "projectex", true, "compat.projectex", "fastProjectExTabletTransfers",
+            "Skip redundant inventory scans when filling the Arcane Tablet and repeated recipe lookups when taking its output.", "projectex"),
     BOUNDED_SCP_KILL_HISTORY("server", "scp-history", true, "compat.scp.history", "boundedScpKillHistory",
             "Keep the last 64 player kills for SCP Lockdown and ignore fake-player kills. Requires a restart.", "scp"),
     FAST_SCP_KILL_HISTORY_WRITES("server", "scp", true, "compat.scp", "fastScpKillHistoryWrites",

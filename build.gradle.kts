@@ -97,3 +97,9 @@ tasks.named<JavaCompile>("compileInjectedTagsJava") {
     targetCompatibility = "8"
     options.release.set(8)
 }
+
+tasks.register<JavaExec>("benchmarkProjectExInventoryScan") {
+    dependsOn(tasks.testClasses)
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass.set("me.landon9999.thalliumfixes.mixin.compat.projectex.InventoryScanBenchmark")
+}
