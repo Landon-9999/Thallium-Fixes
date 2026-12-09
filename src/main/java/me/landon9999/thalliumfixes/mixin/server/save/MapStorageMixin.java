@@ -4,8 +4,6 @@ import me.landon9999.thalliumfixes.server.save.AsyncSavedDataWriter;
 import net.minecraft.world.storage.ISaveHandler;
 import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.storage.WorldSavedData;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -15,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.io.File;
 import java.util.List;
 import java.util.Map;
 
@@ -30,7 +27,7 @@ public abstract class MapStorageMixin {
     @Shadow
     protected Map<String, WorldSavedData> loadedDataMap;
     @Unique
-    private static final Logger thalliumFixes$LOGGER = LogManager.getLogger("Thallium Fixes");
+    private AsyncSavedDataWriter.Storage thalliumFixes$storage;
     @Unique
     private AsyncSavedDataWriter thalliumFixes$writer;
 
@@ -39,29 +36,17 @@ public abstract class MapStorageMixin {
         AsyncSavedDataWriter writer = AsyncSavedDataWriter.current();
         if (this.thalliumFixes$writer != null && this.thalliumFixes$writer != writer) {
             this.thalliumFixes$writer.flush();
+            this.thalliumFixes$writer = null;
         }
-        if (writer == null) {
+        if (writer == null || this.saveHandler == null) {
             return;
         }
-        this.thalliumFixes$writer = writer;
-
-        for (int i = 0; i < this.loadedDataList.size(); i++) {
-            WorldSavedData data = this.loadedDataList.get(i);
-            if (!data.isDirty()) {
-                continue;
-            }
-            try {
-                if (this.saveHandler != null) {
-                    File file = this.saveHandler.getMapFileFromName(data.mapName);
-                    if (file != null) {
-                        writer.save(file, data);
-                    }
-                }
-                data.setDirty(false);
-            } catch (Exception e) {
-                thalliumFixes$LOGGER.error("Failed to snapshot world data {}", data.mapName, e);
-            }
+        if (this.thalliumFixes$storage == null) {
+            this.thalliumFixes$storage = new AsyncSavedDataWriter.Storage(
+                    (MapStorage) (Object) this, this.loadedDataList, this.saveHandler::getMapFileFromName);
         }
+        this.thalliumFixes$writer = writer;
+        writer.save(this.thalliumFixes$storage);
         ci.cancel();
     }
 
@@ -69,7 +54,7 @@ public abstract class MapStorageMixin {
     private void thalliumFixes$finishPendingLoad(Class<? extends WorldSavedData> clazz, String dataIdentifier,
                                                 CallbackInfoReturnable<WorldSavedData> cir) {
         if (this.thalliumFixes$writer != null && !this.loadedDataMap.containsKey(dataIdentifier)) {
-            this.thalliumFixes$writer.flush();
+            this.thalliumFixes$writer.beforeLoad(this.thalliumFixes$storage, dataIdentifier);
         }
     }
 }

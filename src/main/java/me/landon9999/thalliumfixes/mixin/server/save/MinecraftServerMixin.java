@@ -11,9 +11,14 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MinecraftServer.class)
-public abstract class MinecraftServerMixin {
+public abstract class MinecraftServerMixin implements IncrementalAutosaveManager.Owner {
     @Unique
     private final IncrementalAutosaveManager thalliumFixes$autosaveManager = new IncrementalAutosaveManager();
+
+    @Override
+    public IncrementalAutosaveManager thalliumFixes$autosaves() {
+        return this.thalliumFixes$autosaveManager;
+    }
 
     @Redirect(
             method = "tick",
