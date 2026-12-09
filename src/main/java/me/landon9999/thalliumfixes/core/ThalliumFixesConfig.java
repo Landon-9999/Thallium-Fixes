@@ -23,6 +23,7 @@ public final class ThalliumFixesConfig {
     private static final Map<String, List<Fix>> MIXIN_CONFIGS = new LinkedHashMap<>();
     private static final Map<String, Fix> MIXINS = new HashMap<>();
     private static final File DIRECTORY = new File(Launch.minecraftHome, "config/thalliumfixes");
+    private static final String ASPECT_TOOLTIP_PASS = "mixins.thalliumfixes.thaumcraft-tooltip-pass.json";
     private static boolean initialized;
 
     static {
@@ -44,6 +45,7 @@ public final class ThalliumFixesConfig {
             for (Map.Entry<String, List<Fix>> entry : MIXIN_CONFIGS.entrySet()) {
                 registerMixins(entry.getKey(), entry.getValue());
             }
+            registerMixins(ASPECT_TOOLTIP_PASS, Collections.singletonList(Fix.FAST_THAUMCRAFT_ASPECT_TOOLTIPS));
         } catch (IOException e) {
             throw new IllegalStateException("Could not initialize Thallium Fixes configuration", e);
         }
@@ -64,6 +66,8 @@ public final class ThalliumFixesConfig {
     }
 
     public static void enqueueMixins(Method enqueue) throws ReflectiveOperationException {
+        Predicate<String> modPresent = earlyModPresence(enqueue);
+        enqueue.invoke(null, false, ASPECT_TOOLTIP_PASS, (Supplier<Boolean>) () -> modPresent.test("thaumcraft"));
         for (Map.Entry<String, List<Fix>> entry : MIXIN_CONFIGS.entrySet()) {
             String config = entry.getKey();
             Supplier<Boolean> condition = () -> allowMixinConfig(config);
