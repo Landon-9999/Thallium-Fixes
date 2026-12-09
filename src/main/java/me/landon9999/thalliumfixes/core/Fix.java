@@ -43,7 +43,6 @@ public enum Fix {
             "Skip fully zero-scaled ReAnimate bone subtrees, including glow layers. Requires a restart."),
     ASTRAL_SORCERY("astralsorcery"),
     BLOOD_MAGIC("bloodmagic"),
-    DISTANT_HORIZONS("distanthorizons"),
     ZEN_UTILS("zenutils"),
     LAZY_ENDER_IO_JEI_RECIPES("memory", "jei-enderio", true, "client.jei.enderio", "lazyEnderIoJeiRecipes",
             "Retain compact Ender IO tank recipe data and create display stacks on demand.", "jei", "enderio"),
