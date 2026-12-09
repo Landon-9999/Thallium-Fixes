@@ -44,6 +44,7 @@ public enum Fix {
     ASTRAL_SORCERY("astralsorcery"),
     BLOOD_MAGIC("bloodmagic"),
     ZEN_UTILS("zenutils"),
+    CHISEL_MISSING_SOUND("chisel"),
     LAZY_ENDER_IO_JEI_RECIPES("memory", "jei-enderio", true, "client.jei.enderio", "lazyEnderIoJeiRecipes",
             "Retain compact Ender IO tank recipe data and create display stacks on demand.", "jei", "enderio"),
     LAZY_THERMAL_JEI_RECIPES("memory", "jei-thermal", true, "client.jei.thermal", "lazyThermalJeiRecipes",
