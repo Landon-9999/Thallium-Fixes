@@ -4,6 +4,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import net.minecraft.launchwrapper.Launch;
+import net.minecraftforge.fml.common.Loader;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -12,6 +13,7 @@ import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public final class ThalliumFixesConfig {
@@ -69,13 +71,38 @@ public final class ThalliumFixesConfig {
         }
     }
 
+    public static void enqueueFermiumServerMixins(Method enqueue) throws ReflectiveOperationException {
+        Predicate<String> earlyModPresent = earlyModPresence(enqueue);
+        boolean wrapMethodAvailable = enqueue.getDeclaringClass().getResource(
+                "/com/llamalad7/mixinextras/injector/wrapmethod/WrapMethod.class") != null;
+        for (Fix fix : Fix.ALL) {
+            if (!fix.supportsFermiumServer(wrapMethodAvailable)) continue;
+            Supplier<Boolean> condition = () -> {
+                Predicate<String> modPresent = fix.late ? Loader::isModLoaded : earlyModPresent;
+                return enabled(fix.module) && fix.enabled() && fix.fermiumServerModsAllow(modPresent);
+            };
+            enqueue.invoke(null, fix.late, fix.config, condition);
+        }
+    }
+
+    private static Predicate<String> earlyModPresence(Method enqueue) throws NoSuchMethodException {
+        Method isModPresent = enqueue.getDeclaringClass().getMethod("isModPresent", String.class);
+        return mod -> {
+            try {
+                return (boolean) isModPresent.invoke(null, mod);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException("Could not query early mod presence: " + mod, e);
+            }
+        };
+    }
+
     public static boolean allowMixinConfig(String config) {
         initialize();
         List<Fix> fixes = MIXIN_CONFIGS.get(config);
         if (fixes == null) throw new IllegalArgumentException("Unknown mixin configuration " + config);
         boolean sharedConfig = fixes.size() > 1;
         for (Fix fix : fixes) {
-            if (enabled(fix.module) && fix.modsLoaded() && (sharedConfig || fix.enabled())) return true;
+            if (enabled(fix.module) && fix.modsLoaded(mod -> Loader.isModLoaded(mod)) && (sharedConfig || fix.enabled())) return true;
         }
         return false;
     }

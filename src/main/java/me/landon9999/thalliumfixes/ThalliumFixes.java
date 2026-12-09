@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 @Mod(modid = "thalliumfixes", name = "Thallium Fixes", version = Tags.VERSION,
     guiFactory = "me.landon9999.thalliumfixes.client.ClientConfigGuiFactory",
     acceptedMinecraftVersions = "[1.12.2]", acceptableRemoteVersions = "*",
-    dependencies = "required-after:forge@[14.23.5.2847,);required-after:lwjgl3ify;after:jei;")
+    dependencies = "required-after:forge@[14.23.5.2847,);after:lwjgl3ify;after:jei;")
 public final class ThalliumFixes {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {

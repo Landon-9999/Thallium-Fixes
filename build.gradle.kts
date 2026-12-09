@@ -87,9 +87,7 @@ tasks.withType<Jar>().configureEach {
 }
 
 tasks.jar {
-    manifest.attributes(
-        "FMLAT" to "thalliumfixes_at.cfg"
-    )
+    manifest.attributes("FMLCorePlugin" to "me.landon9999.thalliumfixes.core.FixesLoadingPlugin")
 }
 
 tasks.named<JavaCompile>("compileInjectedTagsJava") {

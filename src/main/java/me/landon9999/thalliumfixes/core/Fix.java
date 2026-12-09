@@ -1,10 +1,9 @@
 package me.landon9999.thalliumfixes.core;
 
-import net.minecraftforge.fml.common.Loader;
-
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.Predicate;
 
 public enum Fix {
     BIOME_ID_CACHE("memory", "client", false, "client.biome", "biomeIdCache",
@@ -115,8 +114,33 @@ public enum Fix {
         return scope == Scope.CLIENT ? ClientFixesConfig.enabled(this) : ServerFixesConfig.enabled(this);
     }
 
-    boolean modsLoaded() {
-        for (String mod : requiredMods) if (!Loader.isModLoaded(mod)) return false;
+    boolean supportsFermiumServer(boolean wrapMethodAvailable) {
+        switch (this) {
+            case FAST_COLLISION_QUERIES:
+            case ASTRAL_SORCERY:
+            case FAST_PROJECTEX_TABLET_TRANSFERS:
+            case ZEN_UTILS:
+                return wrapMethodAvailable;
+            case QUEUE_CHUNK_SAVING:
+            case FAST_ADVANCEMENT_NBT_PREDICATES:
+            case ZOMBIE_VILLAGER_PROFESSION_SYNC:
+            case BLOOD_MAGIC:
+            case CHISEL_MISSING_SOUND:
+            case BOUNDED_SCP_KILL_HISTORY:
+            case FAST_SCP_KILL_HISTORY_WRITES:
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    boolean fermiumServerModsAllow(Predicate<String> modPresent) {
+        return modsLoaded(modPresent)
+                && !(UniversalTweaksMixinPolicy.overlaps(this) && modPresent.test("universaltweaks"));
+    }
+
+    boolean modsLoaded(Predicate<String> modPresent) {
+        for (String mod : requiredMods) if (!modPresent.test(mod)) return false;
         return true;
     }
 }
