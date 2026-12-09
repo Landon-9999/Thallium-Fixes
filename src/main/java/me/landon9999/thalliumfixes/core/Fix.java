@@ -59,6 +59,8 @@ public enum Fix {
             "Pause Mouse Tweaks in the recipe container until the server synchronizes a JEI transfer.", "jei", "mousetweaks"),
     AE2_JEI_TRANSFER_BUTTON("compatibility", null, false, null, Scope.CLIENT, "ae2JeiTransferButton",
             "Prevent AE2 terminals from crashing when JEI shows missing recipe ingredients. Requires a restart."),
+    BOUNDED_SCP_KILL_HISTORY("server", "scp-history", true, "compat.scp.history", "boundedScpKillHistory",
+            "Keep the last 64 player kills for SCP Lockdown and ignore fake-player kills. Requires a restart.", "scp"),
     FAST_SCP_KILL_HISTORY_WRITES("server", "scp", true, "compat.scp", "fastScpKillHistoryWrites",
             "Avoid rewriting unchanged entity names when SCP Lockdown saves kill history. Requires a restart.", "scp"),
     SCP_ENTITY_TICK_FAST_PATH("scpEntityTickFastPath",
