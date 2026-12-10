@@ -100,6 +100,10 @@ public final class ThalliumFixesConfig {
         };
     }
 
+    public static boolean allowClientFix(Fix fix) {
+        return enabled(fix.module) && fix.modsLoaded(Loader::isModLoaded) && fix.enabled();
+    }
+
     public static boolean allowMixinConfig(String config) {
         initialize();
         List<Fix> fixes = MIXIN_CONFIGS.get(config);

@@ -22,6 +22,8 @@ public enum Fix {
             "Prevent recursive zombie-villager profession synchronization. Requires a restart."),
     CACHED_NEAT_LIGHTING_STATE("compatibility", "neat", true, "client.neat", "cachedNeatLightingState",
             "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.", "neat"),
+    CLEANUP_DISTANT_HORIZONS_LEVELS("compatibility", null, false, null, Scope.CLIENT, "cleanupDistantHorizonsLevels",
+            "Release Distant Horizons render data for dimensions that are no longer in use.", "distanthorizons"),
     RESTORE_CRIMSON_PORTAL_RENDER_STATE("compatibility", "thaumcraft-portal", true, "client.thaumcraft",
             "restoreCrimsonPortalRenderState",
             "Restore render state after drawing Thaumcraft's Lesser Crimson Portal, including in HUD previews.", "thaumcraft"),

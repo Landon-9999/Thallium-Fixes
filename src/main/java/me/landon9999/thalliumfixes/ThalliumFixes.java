@@ -1,7 +1,9 @@
 package me.landon9999.thalliumfixes;
 
+import me.landon9999.thalliumfixes.client.distanthorizons.DistantHorizonsLevelCleanup;
 import me.landon9999.thalliumfixes.client.thaumcraft.AspectRecipeIndex;
 import me.landon9999.thalliumfixes.client.thaumcraft.AspectTooltipPass;
+import me.landon9999.thalliumfixes.core.Fix;
 import me.landon9999.thalliumfixes.core.ThalliumFixesConfig;
 import me.landon9999.thalliumfixes.network.TransferBarrier;
 import net.minecraftforge.common.MinecraftForge;
@@ -28,6 +30,7 @@ public final class ThalliumFixes {
     @Mod.EventHandler
     @SideOnly(Side.CLIENT)
     public void loadComplete(FMLLoadCompleteEvent event) {
+        if (ThalliumFixesConfig.allowClientFix(Fix.CLEANUP_DISTANT_HORIZONS_LEVELS)) DistantHorizonsLevelCleanup.register();
         aspectIndexEnabled = ThalliumFixesConfig.allowMixinConfig("mixins.thalliumfixes.thaumcraft-aspects.json");
         if (aspectIndexEnabled) {
             MinecraftForge.EVENT_BUS.register(AspectTooltipPass.class);
