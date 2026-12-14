@@ -40,6 +40,8 @@ public enum Fix {
             "Cache Smooth Font's model-view and projection matrix queries until OpenGL state changes.", "smoothfont"),
     FAST_BETTER_HUD_BLEND_STATE("compatibility", "betterhud", true, "client.betterhud", "fastBetterHudBlendState",
             "Force Better HUD blend-state refresh without OpenGL queries or blend-factor scans. Requires a restart.", "betterhud"),
+    CACHED_RAILCRAFT_TANK_RENDERING("compatibility", "railcraft", true, "client.railcraft", "cachedRailcraftTankRendering",
+            "Reuse Railcraft tank components when rendering. Disable if tank contents display incorrectly.", "railcraft"),
     ROOST_TEXTURE_RELOAD("compatibility", "roost", true, "client.roost", "roostTextureReload",
             "Avoid Roost's extra resource reload when custom chicken textures are already stitched.", "roost"),
     CACHED_BIOMES_O_PLENTY_FOG("compatibility", "biomesoplenty", true, "client.biomesoplenty", "cachedBiomesOPlentyFog",
