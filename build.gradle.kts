@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "me.landon9999.thalliumfixes"
-version = "0.5"
+version = "v1.0"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
