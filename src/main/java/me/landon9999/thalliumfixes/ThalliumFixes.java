@@ -18,7 +18,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 @Mod(modid = "thalliumfixes", name = "Thallium Fixes", version = Tags.VERSION,
     guiFactory = "me.landon9999.thalliumfixes.client.ClientConfigGuiFactory",
     acceptedMinecraftVersions = "[1.12.2]", acceptableRemoteVersions = "*",
-    dependencies = "required-after:forge@[14.23.5.2847,);after:lwjgl3ify;after:jei;")
+    dependencies = "required-after:forge@[14.23.5.2847,);after:thalliumrelauncher;after:jei;")
 public final class ThalliumFixes {
     private boolean aspectIndexEnabled;
 

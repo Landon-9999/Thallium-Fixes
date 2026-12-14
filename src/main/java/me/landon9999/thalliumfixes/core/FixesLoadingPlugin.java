@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 @IFMLLoadingPlugin.SortingIndex(-1)
 public final class FixesLoadingPlugin implements IFMLLoadingPlugin {
     private static boolean thalliumActive() {
-        return Boolean.TRUE.equals(Launch.blackboard.get("lwjgl3ify:rfb-booted"));
+        return Boolean.TRUE.equals(Launch.blackboard.get("thalliumrelauncher:rfb-booted"));
     }
 
     @Override

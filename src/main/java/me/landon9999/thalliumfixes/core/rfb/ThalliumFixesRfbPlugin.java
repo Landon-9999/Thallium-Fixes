@@ -27,11 +27,11 @@ public final class ThalliumFixesRfbPlugin implements RfbPlugin {
 
     @Override
     public void onConstruction(PluginContext context) {
-        if (!Boolean.TRUE.equals(Launch.blackboard.get("lwjgl3ify:rfb-booted"))) {
+        if (!Boolean.TRUE.equals(Launch.blackboard.get("thalliumrelauncher:rfb-booted"))) {
             throw new IllegalStateException("Thallium Fixes requires Thallium Relauncher");
         }
         Launch.classLoader.addClassLoaderExclusion("me.landon9999.thalliumfixes.client.smoothfont.SmoothFontMatrixCache");
-        Launch.classLoader.addURL(context.pluginMetadataById().get("lwjgl3ify").classpathEntry());
+        Launch.classLoader.addURL(context.pluginMetadataById().get("thalliumrelauncher").classpathEntry());
         Launch.classLoader.addURL(context.pluginMetadataById().get("thalliumfixes").classpathEntry());
         try {
             Class<?> registry = Class.forName(
