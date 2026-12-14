@@ -11,7 +11,9 @@
     "fluid.BlockFluidBaseMixin",
     "fluid.ModelFluidWrapperMixin",
     "fluid.ModelFluidCacheAccessor",
-    "splash.SplashProgressMixin"
+    "splash.SplashProgressMixin",
+    "texture.TextureMapMixin",
+    "texture.TextureAtlasSpriteMixin"
   ],
   "injectors": {
     "defaultRequire": 1

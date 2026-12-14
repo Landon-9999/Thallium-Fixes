@@ -12,6 +12,8 @@ public enum Fix {
             "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly."),
     RELEASE_FORGE_SPLASH_BUFFER("memory", "client", false, "client.splash", "releaseForgeSplashBuffer",
             "Release Forge's loading-screen upload buffer after the splash thread stops."),
+    DEDUPLICATE_ANIMATION_FRAMES("memory", "client", false, "client.texture", "deduplicateAnimationFrames",
+            "Share identical pixels in animated textures after stitching. Disable if animations display incorrectly."),
     QUEUE_CHUNK_SAVING("server", "server", false, "server.save", "queueChunkSaving",
             "Queue chunk writes and spread automatic world saves across ticks. Requires a restart."),
     FAST_COLLISION_QUERIES("server", "collision", false, "server.collision", "fastCollisionQueries",
