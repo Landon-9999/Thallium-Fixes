@@ -58,6 +58,8 @@ public enum Fix {
             "Retain compact Thermal Expansion transposer alternatives and create display stacks on demand.", "jei", "thermalexpansion"),
     LAZY_FORESTRY_JEI_RECIPES("memory", "jei-forestry", true, "client.jei.forestry", "lazyForestryJeiRecipes",
             "Retain compact Forestry bottler recipe data and create display stacks on demand.", "jei", "forestry"),
+    FAST_JEI_SEARCH_INDEX("compatibility", "jei-search", true, "client.jei.search", "fastJeiSearchIndex",
+            "Skip repeated scans of ingredient IDs while JEI builds its search index.", "jei"),
     INDEXED_JEI_TRANSFER_GROUPS("compatibility", "jei-transfer", true, "client.jei.transfer", "indexedJeiTransferGroups",
             "Index JEI transfer alternatives and skip assignments that cannot fill more recipe slots.", "jei"),
     JEI_TRANSFER_ON_RELEASE("compatibility", "jei-transfer-click", true, "client.jei.transferclick", "jeiTransferOnRelease",
