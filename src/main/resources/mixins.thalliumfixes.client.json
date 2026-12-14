@@ -11,6 +11,7 @@
     "fluid.BlockFluidBaseMixin",
     "fluid.ModelFluidWrapperMixin",
     "fluid.ModelFluidCacheAccessor",
+    "resolution.TextureResolutionMixin",
     "splash.SplashProgressMixin",
     "texture.TextureMapMixin",
     "texture.TextureAtlasSpriteMixin"

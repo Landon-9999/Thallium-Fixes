@@ -21,7 +21,8 @@ public final class ClientFixesConfig {
         CONFIG.load();
         for (Fix fix : Fix.ALL) {
             if (fix.scope == Fix.Scope.CLIENT) {
-                fix.value = CONFIG.get("client", fix.key, true, fix.description).getBoolean();
+                boolean enabledByDefault = fix != Fix.LIMIT_TEXTURE_RESOLUTION;
+                fix.value = CONFIG.get("client", fix.key, enabledByDefault, fix.description).getBoolean();
             }
         }
         CONFIG.getCategory("client").setRequiresMcRestart(true);
