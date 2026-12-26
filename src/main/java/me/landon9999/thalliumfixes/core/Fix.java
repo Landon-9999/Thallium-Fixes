@@ -83,6 +83,8 @@ public enum Fix {
             "Prevent AE2 terminals from crashing when JEI shows missing recipe ingredients. Requires a restart."),
     AE2_JEI_INGREDIENT_TOOLTIP("compatibility", null, false, null, Scope.CLIENT, "ae2JeiIngredientTooltip",
             "Prevent repeated missing and craftable tooltip lines in AE2 terminal recipe views. Requires a restart."),
+    INDEX_PROJECTE_KNOWLEDGE("server", "projecte", true, "compat.projecte", "indexProjectEKnowledge",
+            "Group ProjectE knowledge by item while building the Tome of Knowledge cache. Requires a restart.", "projecte"),
     FAST_PROJECTEX_TABLET_TRANSFERS("server", "projectex", true, "compat.projectex", "fastProjectExTabletTransfers",
             "Skip redundant inventory scans when filling the Arcane Tablet and repeated recipe lookups when taking its output.", "projectex"),
     BOUNDED_SCP_KILL_HISTORY("server", "scp-history", true, "compat.scp.history", "boundedScpKillHistory",
@@ -146,6 +148,7 @@ public enum Fix {
             case ZEN_UTILS:
                 return wrapMethodAvailable;
             case OPTIMIZE_DISTANT_HORIZONS_UPDATES:
+            case INDEX_PROJECTE_KNOWLEDGE:
             case QUEUE_CHUNK_SAVING:
             case FAST_ADVANCEMENT_NBT_PREDICATES:
             case ZOMBIE_VILLAGER_PROFESSION_SYNC:
