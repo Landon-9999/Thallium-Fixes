@@ -11,6 +11,8 @@
     "fluid.BlockFluidBaseMixin",
     "fluid.ModelFluidWrapperMixin",
     "fluid.ModelFluidCacheAccessor",
+    "loadingtips.BakedTextRenderMixin",
+    "loadingtips.JsonRenderTextMixin",
     "resolution.TextureResolutionMixin",
     "splash.SplashProgressMixin",
     "texture.TextureMapMixin",

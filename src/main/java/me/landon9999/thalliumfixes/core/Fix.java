@@ -12,6 +12,8 @@ public enum Fix {
             "Batch Forge fluid state properties and reuse fluid model lookups. Disable if modded fluids render incorrectly."),
     RELEASE_FORGE_SPLASH_BUFFER("memory", "client", false, "client.splash", "releaseForgeSplashBuffer",
             "Release Forge's loading-screen upload buffer after the splash thread stops."),
+    WRAP_LOADING_TIPS("compatibility", "client", false, "client.loadingtips", "wrapLoadingTips",
+            "Wrap long centered Custom Loading Screen tips above their original baseline. Requires a restart."),
     DEDUPLICATE_ANIMATION_FRAMES("memory", "client", false, "client.texture", "deduplicateAnimationFrames",
             "Share identical pixels in animated textures after stitching. Disable if animations display incorrectly."),
     LIMIT_TEXTURE_RESOLUTION("memory", "client", false, "client.resolution", "limitTextureResolution",
