@@ -3,6 +3,7 @@ package me.landon9999.thalliumfixes.core.rfb;
 import com.gtnewhorizons.retrofuturabootstrap.api.ClassNodeHandle;
 import com.gtnewhorizons.retrofuturabootstrap.api.ExtensibleClassLoader;
 import com.gtnewhorizons.retrofuturabootstrap.api.RfbClassTransformer;
+import me.landon9999.thalliumfixes.core.ThalliumFixesConfig;
 import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.*;
 
@@ -15,8 +16,6 @@ final class BundleMouseTweaksTransformer implements RfbClassTransformer {
     private static final String LATE_MIXINS = "surreal.bundles.core.BundlesLateMixins";
     private static final String MOUSE_TWEAKS = "yalter.mousetweaks.Main";
     private static final String HOOKS = "me/landon9999/thalliumfixes/core/rfb/BundleMouseTweaksHooks";
-    private static final String STACK_PAIR = "(Lnet/minecraft/item/ItemStack;Lnet/minecraft/item/ItemStack;)Z";
-    private static final String OBFUSCATED_STACK_PAIR = "(Laip;Laip;)Z";
     private static final String DRAG_HOOK = "(Ljava/lang/Object;Ljava/lang/Object;)Z";
 
     @Override
@@ -27,9 +26,10 @@ final class BundleMouseTweaksTransformer implements RfbClassTransformer {
     @Override
     public boolean shouldTransformClass(ExtensibleClassLoader loader, Context context, Manifest manifest, String name,
                                         ClassNodeHandle handle) {
-        return handle.isPresent() && (CONTAINER.equals(name) || LATE_MIXINS.equals(name)
-                || (MOUSE_TWEAKS.equals(name)
-                && loader.asURLClassLoader().getResource("surreal/bundles/items/ItemBundle.class") != null));
+        return handle.isPresent() && (CONTAINER.equals(name) || LATE_MIXINS.equals(name) || MOUSE_TWEAKS.equals(name))
+                && ThalliumFixesConfig.enabled("compatibility")
+                && (!MOUSE_TWEAKS.equals(name)
+                || loader.asURLClassLoader().getResource("surreal/bundles/items/ItemBundle.class") != null);
     }
 
     @Override
@@ -82,33 +82,33 @@ final class BundleMouseTweaksTransformer implements RfbClassTransformer {
                 && field.desc.equals("Lyalter/mousetweaks/IMouseState;"))) return false;
         for (MethodNode method : node.methods) {
             if (!"onUpdateInGui".equals(method.name)) continue;
-            List<MethodInsnNode> rightDragChecks = new ArrayList<>(2);
-            MethodInsnNode compatibility = null;
-            boolean rightClick = false;
+            FieldInsnNode firstSlot = null;
+            int selectedSlot = -1;
+            List<JumpInsnNode> rightDragChecks = new ArrayList<>(2);
             for (AbstractInsnNode instruction = method.instructions.getFirst(); instruction != null;
                  instruction = instruction.getNext()) {
-                if (instruction instanceof FieldInsnNode field && field.owner.equals("yalter/mousetweaks/MouseButton")) {
-                    rightClick = field.name.equals("RIGHT");
-                } else if (instruction instanceof MethodInsnNode call) {
-                    if (call.owner.equals(node.name) && call.name.equals("areStacksCompatible")
-                            && (call.desc.equals(STACK_PAIR) || call.desc.equals(OBFUSCATED_STACK_PAIR))) compatibility = call;
-                    if (call.owner.equals("yalter/mousetweaks/IGuiScreenHandler") && call.name.equals("clickSlot")) {
-                        if (rightClick && compatibility != null) rightDragChecks.add(compatibility);
-                        compatibility = null;
-                    }
+                if (!(instruction instanceof FieldInsnNode field)) continue;
+                if (field.getOpcode() == Opcodes.PUTSTATIC && field.owner.equals(node.name)
+                        && field.name.equals("firstRightClickedSlot") && field.getPrevious() instanceof VarInsnNode load
+                        && load.getOpcode() == Opcodes.ALOAD) {
+                    firstSlot = field;
+                    selectedSlot = load.var;
+                } else if (firstSlot != null && field.getOpcode() == Opcodes.GETFIELD
+                        && field.owner.equals("yalter/mousetweaks/Config") && field.name.equals("rmbTweak")
+                        && field.getNext() instanceof JumpInsnNode branch && branch.getOpcode() == Opcodes.IFEQ) {
+                    rightDragChecks.add(branch);
                 }
             }
             if (rightDragChecks.size() != 2) return false;
-            for (MethodInsnNode call : rightDragChecks) {
+            for (JumpInsnNode branch : rightDragChecks) {
                 InsnList patch = new InsnList();
-                patch.add(new InsnNode(Opcodes.DUP2));
+                patch.add(new FieldInsnNode(Opcodes.GETSTATIC, firstSlot.owner, firstSlot.name, firstSlot.desc));
+                patch.add(new VarInsnNode(Opcodes.ALOAD, selectedSlot));
                 patch.add(hook("canDrag", DRAG_HOOK));
-                patch.add(new InsnNode(Opcodes.DUP_X2));
-                patch.add(new InsnNode(Opcodes.POP));
-                method.instructions.insertBefore(call, patch);
-                method.instructions.insert(call, new InsnNode(Opcodes.IAND));
+                patch.add(new JumpInsnNode(Opcodes.IFEQ, branch.label));
+                method.instructions.insert(branch, patch);
             }
-            method.maxStack += 2;
+            method.maxStack = Math.max(method.maxStack, 2);
             return true;
         }
         return false;

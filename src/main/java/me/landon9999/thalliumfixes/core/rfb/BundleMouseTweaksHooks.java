@@ -1,5 +1,7 @@
 package me.landon9999.thalliumfixes.core.rfb;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Loader;
@@ -32,9 +34,15 @@ public final class BundleMouseTweaksHooks {
         return !LEGACY_VERSION.equals(version) && !LEGACY_PATCH_VERSION.equals(version);
     }
 
-    public static boolean canDrag(Object first, Object second) {
-        return !BundleItem.ID.equals(((ItemStack) first).getItem().getRegistryName())
-                && !BundleItem.ID.equals(((ItemStack) second).getItem().getRegistryName());
+    public static boolean canDrag(Object firstSlot, Object selectedSlot) {
+        Minecraft mc = Minecraft.getMinecraft();
+        return (mc.player == null || !isBundle(mc.player.inventory.getItemStack()))
+                && (selectedSlot == null || !isBundle(((Slot) selectedSlot).getStack()))
+                && (firstSlot == null || firstSlot == selectedSlot || !isBundle(((Slot) firstSlot).getStack()));
+    }
+
+    private static boolean isBundle(ItemStack stack) {
+        return !stack.isEmpty() && BundleItem.ID.equals(stack.getItem().getRegistryName());
     }
 
     private static final class BundleItem {
