@@ -1,4 +1,4 @@
-package me.landon9999.thalliumfixes.client.thaumcraft;
+package me.landon9999.thalliumfixes.compat.thaumcraft;
 
 import it.unimi.dsi.fastutil.objects.Reference2IntOpenHashMap;
 
@@ -7,13 +7,13 @@ import java.util.Iterator;
 import java.util.NoSuchElementException;
 import java.util.function.Function;
 
-final class AspectRecipeCandidates<K, I> {
+public final class AspectRecipeCandidates<K, I> {
     private final K[] keys;
     private final int[] next;
     private final Reference2IntOpenHashMap<I> first = new Reference2IntOpenHashMap<>();
     private final int firstUnindexed;
 
-    AspectRecipeCandidates(K[] orderedKeys, Function<K, I> fixedOutput) {
+    public AspectRecipeCandidates(K[] orderedKeys, Function<K, I> fixedOutput) {
         keys = orderedKeys;
         next = new int[keys.length];
         first.defaultReturnValue(-1);
@@ -23,11 +23,11 @@ final class AspectRecipeCandidates<K, I> {
         firstUnindexed = first.removeInt(null);
     }
 
-    int size() {
+    public int size() {
         return keys.length;
     }
 
-    Iterator<K> forOutput(I item) {
+    public Iterator<K> forOutput(I item) {
         int head = first.getInt(item);
         if (head < 0 && firstUnindexed < 0) return Collections.emptyIterator();
         return new Iterator<K>() {

@@ -1,11 +1,12 @@
 package me.landon9999.thalliumfixes.client.thaumcraft;
 
+import me.landon9999.thalliumfixes.compat.thaumcraft.AspectRecipeCandidates;
+import me.landon9999.thalliumfixes.compat.thaumcraft.AspectRecipes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.CraftingManager;
-import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Optional;
@@ -15,6 +16,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import youyihj.zenutils.api.reload.ScriptReloadEvent;
 
+import javax.annotation.Nullable;
 import java.util.Iterator;
 import java.util.Set;
 
@@ -71,20 +73,10 @@ public final class AspectRecipeIndex {
     private static synchronized void rebuild() {
         if (!connected || reloadingScripts) return;
         ResourceLocation[] keys = CraftingManager.REGISTRY.getKeys().toArray(new ResourceLocation[0]);
-        active = new AspectRecipeCandidates<>(keys, AspectRecipeIndex::fixedOutput);
+        active = new AspectRecipeCandidates<>(keys, AspectRecipes::fixedOutput);
     }
 
-    private static Item fixedOutput(ResourceLocation key) {
-        IRecipe recipe = CraftingManager.REGISTRY.getObject(key);
-        try {
-            if (recipe == null || recipe.isDynamic()) return null;
-            ItemStack output = recipe.getRecipeOutput();
-            return output == null || output.isEmpty() ? null : output.getItem();
-        } catch (RuntimeException unavailableOutput) {
-            return null;
-        }
-    }
-
+    @Nullable
     public static Iterator<ResourceLocation> candidates(Set<ResourceLocation> keys, ItemStack output) {
         AspectRecipeCandidates<ResourceLocation, Item> index = active;
         if (index != null) {
@@ -94,6 +86,6 @@ public final class AspectRecipeIndex {
                 invalidate();
             }
         }
-        return keys.iterator();
+        return null;
     }
 }
