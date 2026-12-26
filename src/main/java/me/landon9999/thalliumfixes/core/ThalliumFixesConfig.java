@@ -132,6 +132,9 @@ public final class ThalliumFixesConfig {
         if (fix == null) throw new IllegalStateException("Mixin has no fix assignment: " + mixin);
         if (!enabled(fix.module) || !fix.enabled()) return false;
         if (fix == Fix.WRAP_LOADING_TIPS) return LoadingTips.SUPPORTED;
+        if (fix == Fix.FORGE_FLUID_ALLOCATIONS) {
+            return Launch.classLoader.getResource("git/jbredwards/fluidlogged_api/mod/asm/ASMHandler.class") == null;
+        }
         if (fix == Fix.FAST_PROJECTEX_TABLET_TRANSFERS) {
             return supportsTabletTransfers(Loader.instance().getIndexedModList().get("projectex").getVersion());
         }
