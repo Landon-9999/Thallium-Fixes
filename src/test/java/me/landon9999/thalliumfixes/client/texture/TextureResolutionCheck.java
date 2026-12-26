@@ -26,12 +26,29 @@ public final class TextureResolutionCheck extends TextureAtlasSprite {
             }
         }
 
+        BufferedImage fade = new BufferedImage(64, 128, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 2; y++) {
+            for (int x = 0; x < 2; x++) {
+                fade.setRGB(x, y, 0xffff0000);
+                fade.setRGB(x, y + 64, 0x00ff0000);
+            }
+        }
+        fade.setRGB(2, 64, 0x0000ff00);
+        fade.setRGB(3, 65, 0x000000ff);
+        BufferedImage transition = TextureResolution.limit(item, fade, true, 1);
+        if (transition.getRGB(0, 0) != 0xffff0000 || transition.getRGB(0, 32) != 0x00ff0000
+                || transition.getRGB(1, 32) != 0x00004040) throw new AssertionError("Transparent frame RGB");
+
         TextureAtlasSprite block = makeAtlasSprite(new ResourceLocation("test:blocks/stone"));
         BufferedImage square = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
         square.setRGB(0, 0, 0xffff0000);
         square.setRGB(1, 0, 0x000000ff);
+        square.setRGB(2, 0, 0x000000ff);
+        square.setRGB(3, 1, 0x80ff0000);
         BufferedImage scaled = TextureResolution.limit(block, square, false, 5);
-        if (scaled.getRGB(0, 0) != 0x40ff0000 || scaled.getRGB(1, 0) != 0) throw new AssertionError("Transparent border");
+        if (scaled.getRGB(0, 0) != 0x40ff0000 || scaled.getRGB(1, 0) != 0x20ff0000 || scaled.getRGB(2, 0) != 0) {
+            throw new AssertionError("Transparent border");
+        }
 
         unchanged(block, scaled, false, 1);
         unchanged(item, new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB), false, 1);

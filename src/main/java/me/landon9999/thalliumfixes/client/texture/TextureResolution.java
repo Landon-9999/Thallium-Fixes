@@ -47,18 +47,25 @@ public final class TextureResolution {
                     for (int sx = left / SIZE; sx * SIZE < right; sx++) {
                         int dx = Math.min(right, (sx + 1) * SIZE) - Math.max(left, sx * SIZE);
                         int pixel = source[sy * width + sx];
-                        long weight = dx * dy * (pixel >>> 24);
-                        alpha += weight;
+                        int opacity = pixel >>> 24;
+                        int weight = dx * dy;
+                        if (opacity == 0) {
+                            if (alpha != 0) continue;
+                        } else {
+                            if (alpha == 0) red = green = blue = 0;
+                            weight *= opacity;
+                            alpha += weight;
+                        }
                         red += weight * (pixel >> 16 & 255);
                         green += weight * (pixel >> 8 & 255);
                         blue += weight * (pixel & 255);
                     }
                 }
-                target[y * SIZE + x] = alpha == 0 ? 0 :
-                        (int) ((alpha + area / 2) / area) << 24 |
-                        (int) ((red + alpha / 2) / alpha) << 16 |
-                        (int) ((green + alpha / 2) / alpha) << 8 |
-                        (int) ((blue + alpha / 2) / alpha);
+                long colorWeight = alpha == 0 ? area : alpha;
+                target[y * SIZE + x] = (int) ((alpha + area / 2) / area) << 24 |
+                        (int) ((red + colorWeight / 2) / colorWeight) << 16 |
+                        (int) ((green + colorWeight / 2) / colorWeight) << 8 |
+                        (int) ((blue + colorWeight / 2) / colorWeight);
             }
         }
     }
