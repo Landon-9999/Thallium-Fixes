@@ -22,10 +22,20 @@ public final class DistantHorizonsLevelCleanup {
         try {
             Class<?> wrapper = Class.forName("com.seibel.distanthorizons.common.wrappers.world.ClientLevelWrapper",
                     false, DistantHorizonsLevelCleanup.class.getClassLoader());
+            if (hasCleanupTimer(wrapper)) return;
             MethodHandle cleanup = MethodHandles.publicLookup().findStatic(wrapper, "tickCleanup", MethodType.methodType(void.class));
             MinecraftForge.EVENT_BUS.register(new DistantHorizonsLevelCleanup(cleanup));
         } catch (ReflectiveOperationException e) {
             LogManager.getLogger("Thallium Fixes").info("Skipping dimension cleanup: this Distant Horizons build does not expose tickCleanup()", e);
+        }
+    }
+
+    static boolean hasCleanupTimer(Class<?> wrapper) {
+        try {
+            wrapper.getDeclaredField("CLIENT_CLEANUP_TIMER");
+            return true;
+        } catch (NoSuchFieldException absent) {
+            return false;
         }
     }
 
