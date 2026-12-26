@@ -1,8 +1,8 @@
 package me.landon9999.thalliumfixes.client.jei.thermal;
 
 import me.landon9999.thalliumfixes.client.jei.CompactNbt;
+import me.landon9999.thalliumfixes.client.jei.RecipeStacks;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.Item;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraftforge.fluids.FluidStack;
@@ -24,8 +24,8 @@ public final class PackedTransposerRecipe {
                                   List<List<FluidStack>> inputFluids, List<List<FluidStack>> outputFluids) {
         Palette items = new Palette();
         Palette fluids = new Palette();
-        this.inputs = encode(inputs, items, PackedTransposerRecipe::encodeItem);
-        this.outputs = encode(outputs, items, PackedTransposerRecipe::encodeItem);
+        this.inputs = encode(inputs, items, RecipeStacks::write);
+        this.outputs = encode(outputs, items, RecipeStacks::write);
         this.inputFluids = encode(inputFluids, fluids, stack -> stack.writeToNBT(new NBTTagCompound()));
         this.outputFluids = encode(outputFluids, fluids, stack -> stack.writeToNBT(new NBTTagCompound()));
         NBTTagCompound root = new NBTTagCompound();
@@ -36,7 +36,7 @@ public final class PackedTransposerRecipe {
 
     public Snapshot unpack() {
         NBTTagCompound root = CompactNbt.decode(data);
-        List<ItemStack> items = decodePalette(root.getTagList("i", 10), PackedTransposerRecipe::decodeItem);
+        List<ItemStack> items = decodePalette(root.getTagList("i", 10), RecipeStacks::read);
         List<FluidStack> fluids = decodePalette(root.getTagList("f", 10), FluidStack::loadFluidStackFromNBT);
         return new Snapshot(decode(inputs, items), decode(outputs, items),
                 decode(inputFluids, fluids), decode(outputFluids, fluids));
@@ -58,23 +58,6 @@ public final class PackedTransposerRecipe {
             result.add(new TransposerAlternatives<>(slots[slot].length,
                     () -> selector.apply(unpack()).get(selectedSlot)));
         }
-        return result;
-    }
-
-    private static NBTTagCompound encodeItem(ItemStack stack) {
-        NBTTagCompound result = new NBTTagCompound();
-        result.setTag("s", stack.writeToNBT(new NBTTagCompound()));
-        result.setInteger("c", stack.getCount());
-        result.setInteger("d", stack.getItemDamage());
-        return result;
-    }
-
-    private static ItemStack decodeItem(NBTTagCompound tag) {
-        NBTTagCompound stack = tag.getCompoundTag("s");
-        ItemStack result = new ItemStack(Item.getByNameOrId(stack.getString("id")),
-                tag.getInteger("c"), tag.getInteger("d"),
-                stack.hasKey("ForgeCaps", 10) ? stack.getCompoundTag("ForgeCaps") : null);
-        if (stack.hasKey("tag", 10)) result.setTagCompound(stack.getCompoundTag("tag"));
         return result;
     }
 

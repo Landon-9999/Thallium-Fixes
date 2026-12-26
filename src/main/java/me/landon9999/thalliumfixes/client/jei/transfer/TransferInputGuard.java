@@ -1,6 +1,8 @@
 package me.landon9999.thalliumfixes.client.jei.transfer;
 
 import me.landon9999.thalliumfixes.network.TransferBarrier;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Container;
@@ -32,8 +34,9 @@ public final class TransferInputGuard {
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onGuiOpen(GuiOpenEvent event) {
-        GuiScreen screen = event.getGui();
-        pending.screenChanged(screen instanceof GuiContainer ? ((GuiContainer) screen).inventorySlots : null);
+        if (pending.container == null) return;
+        EntityPlayerSP player = Minecraft.getMinecraft().player;
+        pending.screenChanged(event.getGui(), player == null ? null : player.openContainer);
     }
 
     static final class Pending {
@@ -49,8 +52,11 @@ public final class TransferInputGuard {
             return container != null && container == current;
         }
 
-        void screenChanged(Container next) {
-            if (next != container) container = null;
+        void screenChanged(GuiScreen screen, Container openContainer) {
+            if (screen == null || openContainer != container
+                    || (screen instanceof GuiContainer && ((GuiContainer) screen).inventorySlots != container)) {
+                container = null;
+            }
         }
 
         void acknowledge(int received) {

@@ -18,6 +18,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class RecipesGuiMixin extends GuiScreen {
     @Unique private RecipeLayout thalliumfixes$pressedLayout;
     @Unique private boolean thalliumfixes$maxTransfer;
+    @Unique private boolean thalliumfixes$partial;
 
     @Invoker("transferRecipe")
     protected abstract boolean thalliumfixes$transferRecipe(RecipeLayout layout, boolean maxTransfer);
@@ -27,6 +28,7 @@ public abstract class RecipesGuiMixin extends GuiScreen {
             cancellable = true, require = 1, allow = 1)
     private void thalliumfixes$pressTransfer(GuiButton button, CallbackInfo ci, @Local RecipeLayout layout,
                                              @Local boolean maxTransfer) {
+        thalliumfixes$partial = button.enabled && thalliumfixes$isPartialTransfer(button);
         thalliumfixes$pressedLayout = layout;
         thalliumfixes$maxTransfer = maxTransfer;
         ci.cancel();
@@ -39,9 +41,18 @@ public abstract class RecipesGuiMixin extends GuiScreen {
         RecipeLayout layout = thalliumfixes$pressedLayout;
         thalliumfixes$pressedLayout = null;
         GuiButton transfer = layout.getRecipeTransferButton();
-        if (buttonList.contains(transfer) && transfer.mousePressed(mc, x, y)) {
+        if (!buttonList.contains(transfer) || !transfer.visible) return;
+        if (transfer.mousePressed(mc, x, y) || (thalliumfixes$partial && thalliumfixes$isPartialTransfer(transfer)
+                && x >= transfer.x && y >= transfer.y && x < transfer.x + transfer.width && y < transfer.y + transfer.height)) {
             thalliumfixes$transferRecipe(layout, thalliumfixes$maxTransfer);
         }
+    }
+
+    @Unique
+    private static boolean thalliumfixes$isPartialTransfer(GuiButton button) {
+        if (!(button instanceof RecipeTransferButtonAccessor)) return false;
+        Object error = ((RecipeTransferButtonAccessor) button).thalliumfixes$transferError();
+        return error != null && error.getClass().getName().equals("appeng.integration.modules.jei.JEIMissingItem");
     }
 
     @Override
