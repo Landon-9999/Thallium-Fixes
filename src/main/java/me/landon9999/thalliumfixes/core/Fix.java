@@ -16,6 +16,8 @@ public enum Fix {
             "Wrap long centered Custom Loading Screen tips above their original baseline. Requires a restart."),
     DEDUPLICATE_ANIMATION_FRAMES("memory", "client", false, "client.texture", "deduplicateAnimationFrames",
             "Share identical pixels in animated textures after stitching. Disable if animations display incorrectly."),
+    FAST_RESOURCE_PACK_MENU("memory", "client", false, "client.resourcepacks", "fastResourcePackMenu",
+            "Reuse resource pack icons and text layouts and draw only visible rows. Requires a restart."),
     LIMIT_TEXTURE_RESOLUTION("memory", "client", false, "client.resolution", "limitTextureResolution",
             "Reduce oversized item and block textures to 32x32 per frame. May soften high-resolution textures. Requires a restart."),
     QUEUE_CHUNK_SAVING("server", "server", false, "server.save", "queueChunkSaving",
