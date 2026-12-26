@@ -7,10 +7,10 @@
   "compatibilityLevel": "JAVA_8",
   "mixins": [
     "AnvilChunkLoaderMixin",
-    "ChunkProviderServerAccessor",
+    "CommandSaveAllMixin",
+    "CommandSaveOffMixin",
     "MapStorageMixin",
-    "MinecraftServerMixin",
-    "WorldServerAccessor"
+    "MinecraftServerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

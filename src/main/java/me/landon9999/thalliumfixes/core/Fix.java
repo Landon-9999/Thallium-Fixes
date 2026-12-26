@@ -17,7 +17,7 @@ public enum Fix {
     LIMIT_TEXTURE_RESOLUTION("memory", "client", false, "client.resolution", "limitTextureResolution",
             "Reduce oversized item and block textures to 32x32 per frame. May soften high-resolution textures. Requires a restart."),
     QUEUE_CHUNK_SAVING("server", "server", false, "server.save", "queueChunkSaving",
-            "Queue chunk writes and spread automatic world saves across ticks. Requires a restart."),
+            "Snapshot players and chunks on the same tick and queue disk writes in the background. Requires a restart."),
     FAST_COLLISION_QUERIES("server", "collision", false, "server.collision", "fastCollisionQueries",
             "Avoid translated collision-box allocations for rejected block shapes. Requires a restart."),
     FAST_ADVANCEMENT_NBT_PREDICATES("server", "advancement", false, "server.advancement", "fastAdvancementNbtPredicates",

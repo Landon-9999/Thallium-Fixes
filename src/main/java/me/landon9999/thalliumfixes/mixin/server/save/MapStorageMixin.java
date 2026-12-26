@@ -43,7 +43,7 @@ public abstract class MapStorageMixin {
         }
         if (this.thalliumFixes$storage == null) {
             this.thalliumFixes$storage = new AsyncSavedDataWriter.Storage(
-                    (MapStorage) (Object) this, this.loadedDataList, this.saveHandler::getMapFileFromName);
+                    this.loadedDataList, this.saveHandler::getMapFileFromName);
         }
         this.thalliumFixes$writer = writer;
         writer.save(this.thalliumFixes$storage);

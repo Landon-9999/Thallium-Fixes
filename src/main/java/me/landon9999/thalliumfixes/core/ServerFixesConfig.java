@@ -17,7 +17,7 @@ public final class ServerFixesConfig {
             }
         }
         autosaveChunkBudget = config.getInt("autosaveChunkBudget", "server", 4, 0, 24,
-                "Maximum chunks serialized per server tick across all dimensions. Zero uses vanilla autosaves. Requires a restart.");
+                "Maximum chunk writes per background IO turn per dimension. Zero uses vanilla autosave timing and synchronous world data. Requires a restart.");
         config.getCategory("server").setRequiresMcRestart(true);
         if (config.hasChanged()) config.save();
     }
