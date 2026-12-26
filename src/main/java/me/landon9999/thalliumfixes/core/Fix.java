@@ -28,6 +28,9 @@ public enum Fix {
             "Use Minecraft's cached lighting state for Neat health bars. Disable if health bars leave incorrect lighting.", "neat"),
     CLEANUP_DISTANT_HORIZONS_LEVELS("compatibility", null, false, null, Scope.CLIENT, "cleanupDistantHorizonsLevels",
             "Release Distant Horizons render data for dimensions that are no longer in use.", "distanthorizons"),
+    OPTIMIZE_DISTANT_HORIZONS_UPDATES("compatibility", "distanthorizons", true, "compat.distanthorizons",
+            "optimizeDistantHorizonsUpdates",
+            "Avoid temporary chunk hash objects and let the Distant Horizons worker sleep between updates. Requires a restart.", "distanthorizons"),
     RESTORE_CRIMSON_PORTAL_RENDER_STATE("compatibility", "thaumcraft-portal", true, "client.thaumcraft",
             "restoreCrimsonPortalRenderState",
             "Restore render state after drawing Thaumcraft's Lesser Crimson Portal, including in HUD previews.", "thaumcraft"),
@@ -137,6 +140,7 @@ public enum Fix {
             case FAST_PROJECTEX_TABLET_TRANSFERS:
             case ZEN_UTILS:
                 return wrapMethodAvailable;
+            case OPTIMIZE_DISTANT_HORIZONS_UPDATES:
             case QUEUE_CHUNK_SAVING:
             case FAST_ADVANCEMENT_NBT_PREDICATES:
             case ZOMBIE_VILLAGER_PROFESSION_SYNC:
