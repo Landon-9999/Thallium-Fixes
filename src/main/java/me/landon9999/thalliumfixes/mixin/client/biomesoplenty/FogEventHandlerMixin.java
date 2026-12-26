@@ -2,8 +2,12 @@ package me.landon9999.thalliumfixes.mixin.client.biomesoplenty;
 
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.World;
+import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.client.event.EntityViewRenderEvent;
+import net.minecraftforge.event.world.ChunkEvent;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.lwjgl.opengl.GL11;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
@@ -47,6 +51,23 @@ public abstract class FogEventHandlerMixin {
 
     @Unique
     private static boolean thalliumfixes$fogValid;
+
+    @Unique
+    @SubscribeEvent
+    public void thalliumfixes$onChunkChange(ChunkEvent event) {
+        if (!event.getWorld().isRemote || !thalliumfixes$fogValid || thalliumfixes$fogWorld.get() != event.getWorld()) return;
+        Chunk chunk = event.getChunk();
+        if (thalliumfixes$overlapsFogScan(thalliumfixes$fogX, chunk.x)
+                && thalliumfixes$overlapsFogScan(thalliumfixes$fogZ, chunk.z)) {
+            thalliumfixes$fogValid = false;
+        }
+    }
+
+    @Unique
+    private static boolean thalliumfixes$overlapsFogScan(long coordinate, int chunk) {
+        int center = MathHelper.floor(Double.longBitsToDouble(coordinate));
+        return chunk >= ((center - 20) >> 4) && chunk <= ((center + 20) >> 4);
+    }
 
     @Inject(method = "onRenderFog", at = @At("HEAD"), cancellable = true)
     private void thalliumfixes$reuseFog(EntityViewRenderEvent.RenderFogEvent event, CallbackInfo ci) {
