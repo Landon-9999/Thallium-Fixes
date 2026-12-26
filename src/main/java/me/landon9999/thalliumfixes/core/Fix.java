@@ -83,6 +83,8 @@ public enum Fix {
             "Prevent AE2 terminals from crashing when JEI shows missing recipe ingredients. Requires a restart."),
     AE2_JEI_INGREDIENT_TOOLTIP("compatibility", null, false, null, Scope.CLIENT, "ae2JeiIngredientTooltip",
             "Prevent repeated missing and craftable tooltip lines in AE2 terminal recipe views. Requires a restart."),
+    INDEX_TECH_REBORN_TILES("compatibility", "techreborn", true, "compat.techreborn", "indexTechRebornTiles",
+            "Use Forge's tile discovery data instead of scanning all mods again during Tech Reborn startup. Requires a restart.", "techreborn", "reborncore"),
     INDEX_THAUMCRAFT_STARTUP_RECIPES("compatibility", "thaumcraft-startup", true, "compat.thaumcraft",
             "indexThaumcraftStartupRecipes",
             "Index fixed crafting outputs while Thaumcraft registers item aspects. Requires a restart.", "thaumcraft"),
@@ -151,6 +153,7 @@ public enum Fix {
             case ZEN_UTILS:
                 return wrapMethodAvailable;
             case OPTIMIZE_DISTANT_HORIZONS_UPDATES:
+            case INDEX_TECH_REBORN_TILES:
             case INDEX_THAUMCRAFT_STARTUP_RECIPES:
             case INDEX_PROJECTE_KNOWLEDGE:
             case QUEUE_CHUNK_SAVING:

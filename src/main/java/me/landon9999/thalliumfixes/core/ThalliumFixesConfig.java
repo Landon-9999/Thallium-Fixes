@@ -134,7 +134,9 @@ public final class ThalliumFixesConfig {
             return "7.0.4".equals(Loader.instance().getIndexedModList().get("musictriggers").getVersion())
                     && "0.4.7".equals(Loader.instance().getIndexedModList().get("theimpossiblelibrary").getVersion());
         }
-        return true;
+        if (fix != Fix.INDEX_TECH_REBORN_TILES) return true;
+        return "2.27.3.1084".equals(Loader.instance().getIndexedModList().get("techreborn").getVersion())
+                && "3.19.5".equals(Loader.instance().getIndexedModList().get("reborncore").getVersion());
     }
 
     private static void registerMixins(String config, List<Fix> fixes) throws IOException {
