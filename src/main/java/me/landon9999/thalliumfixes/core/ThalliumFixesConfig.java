@@ -130,6 +130,10 @@ public final class ThalliumFixesConfig {
         if (fix == Fix.FAST_PROJECTEX_TABLET_TRANSFERS) {
             return supportsTabletTransfers(Loader.instance().getIndexedModList().get("projectex").getVersion());
         }
+        if (fix == Fix.MUSIC_TRIGGERS_SCANS) {
+            return "7.0.4".equals(Loader.instance().getIndexedModList().get("musictriggers").getVersion())
+                    && "0.4.7".equals(Loader.instance().getIndexedModList().get("theimpossiblelibrary").getVersion());
+        }
         return true;
     }
 

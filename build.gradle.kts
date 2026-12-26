@@ -44,6 +44,8 @@ dependencies {
     compileOnly("curse.maven:zen-utils-401178:7220658") { isTransitive = false }
     compileOnly("curse.maven:scp-lockdown-298995:6100052") { isTransitive = false }
     compileOnly("curse.maven:mouse-tweaks-60089:3359843") { isTransitive = false }
+    compileOnly("curse.maven:music-triggers-518410:6497407") { isTransitive = false }
+    compileOnly("curse.maven:the-impossible-library-661115:7250524") { isTransitive = false }
     compileOnly("curse.maven:railcraft-51195:3853491") { isTransitive = false }
     compileOnly("curse.maven:distant-horizons-508933:10154136") { isTransitive = false }
     compileOnly(rfg.deobf("curse.maven:jei-238222:9407746"))

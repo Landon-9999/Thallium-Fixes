@@ -55,6 +55,10 @@ public enum Fix {
     MUSIC_TRIGGERS_JUKEBOX_THREAD("compatibility", "musictriggers", true, "client.musictriggers",
             "musicTriggersJukeboxThread",
             "Scan for Music Triggers jukeboxes on the Minecraft client thread. Requires a restart.", "musictriggers"),
+    MUSIC_TRIGGERS_SCANS("compatibility", "musictriggers-scans", true, "compat.musictriggers",
+            "musicTriggersScans",
+            "Honor the Music Triggers slow tick interval and share nearby entity scans during song selection. Requires a restart.",
+            "musictriggers", "theimpossiblelibrary"),
     SKIP_COLLAPSED_REANIMATE_BONES("compatibility", null, false, null, Scope.CLIENT, "skipCollapsedReanimateBones",
             "Skip fully zero-scaled ReAnimate bone subtrees, including glow layers. Requires a restart."),
     ASTRAL_SORCERY("astralsorcery"),
@@ -138,6 +142,7 @@ public enum Fix {
             case FAST_COLLISION_QUERIES:
             case ASTRAL_SORCERY:
             case FAST_PROJECTEX_TABLET_TRANSFERS:
+            case MUSIC_TRIGGERS_SCANS:
             case ZEN_UTILS:
                 return wrapMethodAvailable;
             case OPTIMIZE_DISTANT_HORIZONS_UPDATES:
