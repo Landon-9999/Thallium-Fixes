@@ -1,6 +1,5 @@
 package me.landon9999.thalliumfixes.mixin.client.jei.transferguard;
 
-import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import me.landon9999.thalliumfixes.client.jei.transfer.TransferInputGuard;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
@@ -10,8 +9,8 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import yalter.mousetweaks.MouseButton;
 import yalter.mousetweaks.SimpleMouseState;
 
 @Pseudo
@@ -29,13 +28,14 @@ public abstract class SimpleMouseStateMixin {
         }
     }
 
-    @ModifyReturnValue(method = "isButtonPressed", at = @At("RETURN"), require = 1, allow = 1)
-    private boolean thalliumfixes$ignoreHeldButton(boolean down, MouseButton button) {
-        if (thalliumfixes$heldButtons == 0) return down;
+    @Redirect(method = "isButtonPressed", at = @At(value = "INVOKE",
+            target = "Lorg/lwjgl/input/Mouse;isButtonDown(I)Z"), require = 1, allow = 1)
+    private boolean thalliumfixes$ignoreHeldButton(int button) {
+        if (thalliumfixes$heldButtons == 0) return Mouse.isButtonDown(button);
         thalliumfixes$heldButtons &= thalliumfixes$heldScreen == Minecraft.getMinecraft().currentScreen
                 ? thalliumfixes$physicalButtons() : 0;
         if (thalliumfixes$heldButtons == 0) thalliumfixes$heldScreen = null;
-        return down && (thalliumfixes$heldButtons & (1 << button.getValue())) == 0;
+        return (thalliumfixes$heldButtons & (1 << button)) == 0 && Mouse.isButtonDown(button);
     }
 
     @Unique

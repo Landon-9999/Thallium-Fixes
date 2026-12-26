@@ -11,40 +11,39 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import yalter.mousetweaks.Config;
-import yalter.mousetweaks.IMouseState;
+
+import java.lang.invoke.MethodHandle;
+import java.lang.invoke.MethodHandles;
+import java.lang.invoke.MethodType;
+import java.lang.reflect.Field;
 
 @Pseudo
 @Mixin(targets = "yalter.mousetweaks.Main", remap = false)
 public abstract class MouseTweaksMixin {
-    @Shadow public static Config config;
-    @Shadow private static IMouseState mouseState;
+    @Unique private static MethodHandle thalliumfixes$clearMouseState;
     @Shadow private static GuiScreen oldGuiScreen;
     @Shadow private static Slot oldSelectedSlot;
     @Shadow private static Slot firstRightClickedSlot;
     @Shadow private static boolean oldRMBDown;
     @Shadow private static boolean disableForThisContainer;
-    @Shadow private static boolean disableWheelForThisContainer;
 
-    @Inject(method = "onMouseInput", at = @At("HEAD"), cancellable = true, require = 1, allow = 1)
-    private static void thalliumfixes$guardInputEvent(CallbackInfo ci) {
-        thalliumfixes$discardIfBlocked(Minecraft.getMinecraft().currentScreen, ci);
+    @Shadow
+    private static void handleWheel(Slot slot) {
+        throw new AssertionError();
     }
 
-    @Inject(method = "onUpdateInGui", at = @At(value = "INVOKE",
-            target = "Lyalter/mousetweaks/IGuiScreenHandler;getSlotUnderMouse()Lnet/minecraft/inventory/Slot;"),
-            cancellable = true, require = 1, allow = 1)
-    private static void thalliumfixes$guardGuiUpdate(GuiScreen screen, CallbackInfo ci) {
-        thalliumfixes$discardIfBlocked(screen, ci);
-    }
-
-    @Unique
-    private static void thalliumfixes$discardIfBlocked(GuiScreen screen, CallbackInfo ci) {
+    @Inject(method = {"onMouseInput", "onUpdateInGame"}, at = @At("HEAD"), cancellable = true, require = 2, allow = 2)
+    private static void thalliumfixes$discardIfBlocked(CallbackInfo ci) throws Throwable {
+        GuiScreen screen = Minecraft.getMinecraft().currentScreen;
         if (!TransferInputGuard.blocks(screen)) return;
-        if (config.wheelTweak && (oldGuiScreen != screen || (!disableForThisContainer && !disableWheelForThisContainer))) {
-            mouseState.consumeScrollAmount();
+        if (oldGuiScreen != screen || !disableForThisContainer) handleWheel(null);
+        if (thalliumfixes$clearMouseState == null) {
+            MethodHandles.Lookup lookup = MethodHandles.lookup();
+            Field state = lookup.lookupClass().getDeclaredField("mouseState");
+            MethodHandle clear = lookup.findVirtual(state.getType(), "clear", MethodType.methodType(void.class));
+            thalliumfixes$clearMouseState = MethodHandles.filterReturnValue(lookup.unreflectGetter(state), clear);
         }
-        mouseState.clear();
+        thalliumfixes$clearMouseState.invokeExact();
         oldSelectedSlot = null;
         firstRightClickedSlot = null;
         oldRMBDown = false;
