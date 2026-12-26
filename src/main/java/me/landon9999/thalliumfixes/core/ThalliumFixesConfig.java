@@ -115,10 +115,22 @@ public final class ThalliumFixesConfig {
         return false;
     }
 
+    static boolean supportsTabletTransfers(String version) {
+        return switch (version) {
+            case "1.1.0.33", "1.1.0.34", "1.2.0.35", "1.2.0.36",
+                 "1.2.0.37", "1.2.0.38", "1.2.0.39", "1.2.0.40" -> true;
+            default -> false;
+        };
+    }
+
     public static boolean allowMixin(String mixin) {
         Fix fix = MIXINS.get(mixin);
         if (fix == null) throw new IllegalStateException("Mixin has no fix assignment: " + mixin);
-        return enabled(fix.module) && fix.enabled();
+        if (!enabled(fix.module) || !fix.enabled()) return false;
+        if (fix == Fix.FAST_PROJECTEX_TABLET_TRANSFERS) {
+            return supportsTabletTransfers(Loader.instance().getIndexedModList().get("projectex").getVersion());
+        }
+        return true;
     }
 
     private static void registerMixins(String config, List<Fix> fixes) throws IOException {
