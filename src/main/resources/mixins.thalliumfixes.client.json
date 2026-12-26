@@ -18,6 +18,8 @@
     "resourcepacks.GuiResourcePackListMixin",
     "resourcepacks.ResourcePackListEntryMixin",
     "resourcepacks.ResourcePackRepositoryEntryMixin",
+    "shutdown.MinecraftServerMixin",
+    "shutdown.MinecraftShutdownMixin",
     "splash.SplashProgressMixin",
     "texture.TextureMapMixin",
     "texture.TextureAtlasSpriteMixin"

@@ -20,6 +20,8 @@ public enum Fix {
             "Reuse resource pack icons and text layouts and draw only visible rows. Requires a restart."),
     LIMIT_TEXTURE_RESOLUTION("memory", "client", false, "client.resolution", "limitTextureResolution",
             "Reduce oversized item and block textures to 32x32 per frame. May soften high-resolution textures. Requires a restart."),
+    SAFE_INTEGRATED_SERVER_SHUTDOWN("server", "client", false, "client.shutdown", "safeIntegratedServerShutdown",
+            "Let the singleplayer server finish saving on its own thread when Minecraft exits. Requires a restart."),
     QUEUE_CHUNK_SAVING("server", "server", false, "server.save", "queueChunkSaving",
             "Snapshot players and chunks on the same tick and queue disk writes in the background. Requires a restart."),
     FAST_COLLISION_QUERIES("server", "collision", false, "server.collision", "fastCollisionQueries",
